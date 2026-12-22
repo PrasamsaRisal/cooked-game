@@ -79,9 +79,12 @@ export function summarizeLog(log: LogEntry[]): LogSummary {
   return s;
 }
 
+/**
+ * Heat carries over overnight: you wake up with 60% of yesterday's end-of-day
+ * cooked %. This is what makes a sloppy Tuesday show up in Friday's exam week.
+ */
 export function startCookedFor(prevEndCooked: number | null, coping: CopingMove): number {
-  let start = 0;
-  if (prevEndCooked !== null && prevEndCooked >= RULES.carryoverThreshold) start += RULES.carryoverCooked;
+  let start = prevEndCooked === null ? 0 : Math.round(Math.max(0, Math.min(100, prevEndCooked)) * RULES.overnightCookedKeep);
   if (coping === 'study_partner') start += RULES.studyPartnerStartCooked;
   return start;
 }

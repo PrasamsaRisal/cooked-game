@@ -60,10 +60,9 @@ export const RULES = {
   phoneAwayMattersLateMs: 1800,
   studyPartnerStartCooked: 5,
 
-  // day-to-day carry
+  // day-to-day carry: the oven stays warm overnight (60% of yesterday's end heat)
   morningSanity: 10,
-  carryoverThreshold: 65,
-  carryoverCooked: 10,
+  overnightCookedKeep: 0.6,
 
   // layout / pacing
   firstSpawnMs: 600,
