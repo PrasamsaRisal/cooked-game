@@ -105,6 +105,9 @@ test.describe('COOKED — full game', () => {
     await openFresh(page, 3);
 
     await page.click('#start-btn');
+    // First visit shows the 10-second interactive practice card; skip it here.
+    await expect(page.locator('.practice-screen')).toBeVisible();
+    await page.click('#practice-skip');
     await expect(page.locator('.cope-card')).toHaveCount(3);
 
     const copings = ['night_plan', 'phone_away', 'study_partner'];
@@ -189,6 +192,9 @@ test.describe('COOKED — full game', () => {
     await openFresh(page, 3);
 
     await page.click('#start-btn');
+    // First visit shows the 10-second interactive practice card; skip it here.
+    await expect(page.locator('.practice-screen')).toBeVisible();
+    await page.click('#practice-skip');
     let weakSpotChecked = false;
 
     for (let day = 1; day <= 7; day++) {

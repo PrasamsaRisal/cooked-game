@@ -1,6 +1,8 @@
 // localStorage helpers: best score, daily streak, settings. All access is guarded
 // so private mode / blocked storage never crashes the game.
 
+import { DEFAULT_THEME, THEMES, type ThemeId } from './ui/theme';
+
 const NS = 'cooked.v1.';
 
 function read<T>(key: string, fallback: T): T {
@@ -31,11 +33,22 @@ export interface BestData {
 export interface Settings {
   muted: boolean;
   daily: boolean;
+  theme: ThemeId;
+  crt: boolean;
+  /** True once the first-visit practice card was completed or skipped. */
+  practiceDone: boolean;
 }
 
 export function getSettings(): Settings {
   const s = read<Partial<Settings>>('settings', {});
-  return { muted: s.muted === true, daily: s.daily !== false };
+  const theme = typeof s.theme === 'string' && THEMES.some((t) => t.id === s.theme) ? (s.theme as ThemeId) : DEFAULT_THEME;
+  return {
+    muted: s.muted === true,
+    daily: s.daily !== false,
+    theme,
+    crt: s.crt !== false,
+    practiceDone: s.practiceDone === true,
+  };
 }
 
 export function saveSettings(patch: Partial<Settings>): Settings {

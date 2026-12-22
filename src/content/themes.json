@@ -1,0 +1,6 @@
+[
+  { "id": "neon", "label": "Terminal Neon", "short": "NEON", "swatch": ["#070b09", "#c8ff3d", "#ff7a1a"] },
+  { "id": "gameboy", "label": "Game Boy", "short": "GB", "swatch": ["#0f380f", "#9bbc0f", "#306230"] },
+  { "id": "synthwave", "label": "Synthwave Sunset", "short": "SYNTH", "swatch": ["#1a0b2e", "#ff4fd8", "#ffb347"] },
+  { "id": "paper", "label": "Paper Notebook", "short": "PAPER", "swatch": ["#f4ecd8", "#2f6b2f", "#b3261e"] }
+]

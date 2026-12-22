@@ -75,7 +75,7 @@ const fast = { timeoutMs: 60, totalBudgetMs: 3000, retries: 1 };
 
 describe('provider config', () => {
   it('keeps the required fallback order', () => {
-    expect(providerOrder()).toEqual(['groq', 'gemini', 'omniroute', 'cerebras', 'openrouter']);
+    expect(providerOrder()).toEqual(['groq', 'gemini', 'openrouter']);
   });
   it('skips providers without keys or with unusable base URLs', () => {
     expect(getConfiguredProviders({})).toEqual([]);
@@ -90,7 +90,7 @@ describe('provider config', () => {
       OMNIROUTE_API_KEY: 'o',
       OMNIROUTE_BASE_URL: 'http://localhost:4000/v1',
     });
-    expect(list.map((p) => p.id)).toEqual(['groq', 'gemini', 'omniroute', 'cerebras', 'openrouter']);
+    expect(list.map((p) => p.id)).toEqual(['groq', 'gemini', 'openrouter']);
     expect(list[0].model).toBe('openai/gpt-oss-20b');
   });
   it('respects model override env vars', () => {

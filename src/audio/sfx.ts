@@ -1,6 +1,6 @@
 // Tiny WebAudio synth — every sound is generated in code, no audio assets, no requests.
 
-export type SoundName = 'click' | 'swipe' | 'keep' | 'mistake' | 'combo' | 'mom' | 'alarm' | 'stamp' | 'alert';
+export type SoundName = 'click' | 'swipe' | 'keep' | 'mistake' | 'combo' | 'mom' | 'alarm' | 'stamp' | 'alert' | 'blip' | 'chai';
 
 export class Sfx {
   private ctx: AudioContext | null = null;
@@ -122,6 +122,17 @@ export class Sfx {
         case 'alert':
           this.tone(440, 0.11, { type: 'triangle', gain: 0.04 });
           this.tone(660, 0.14, { type: 'triangle', gain: 0.04, when: 0.1 });
+          break;
+        case 'blip': {
+          // per-sender blip: each sender_type has its own pitch step
+          const s = Math.max(0, Math.min(8, step));
+          this.tone(300 + s * 68, 0.055, { type: 'square', gain: 0.018 });
+          break;
+        }
+        case 'chai':
+          this.tone(392, 0.08, { type: 'triangle', gain: 0.04 });
+          this.tone(523, 0.1, { type: 'triangle', gain: 0.04, when: 0.08 });
+          this.tone(659, 0.16, { type: 'triangle', gain: 0.045, when: 0.16 });
           break;
       }
     } catch {

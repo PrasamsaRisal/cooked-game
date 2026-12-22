@@ -1,0 +1,9 @@
+{
+  "idle": ["bro...", "one more reel?", "chai first.", "5 more mins", "focus...", "sir is typing"],
+  "happy": ["combo!", "nice swipe!", "locked in", "who's cooking?", "focus +10"],
+  "startle": ["NOT MOM!", "oh no", "bro...", "that was real", "sir??", "I'm done"],
+  "sweat": ["too hot...", "I'm cooked", "chai... help", "why so many", "can't breathe"],
+  "cooked": ["I'm cooked", "gg", "well done me", "send help"],
+  "win": ["Remote-Ready!", "we did it", "cap on.", "hire me pls"],
+  "practice": ["swipe the reel!", "tap to keep Mom", "drag left = noise", "keep Mom = tap"]
+}

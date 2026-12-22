@@ -1,4 +1,6 @@
 // Shareable result card, drawn on a single 1080x1350 canvas (no libraries, no assets).
+// Colours follow the active pixel theme (CSS variables on <html>).
+import { readThemeColors } from './theme';
 
 export interface ShareCardData {
   title: string;
@@ -24,10 +26,15 @@ const W = 1080;
 const H = 1350;
 const MONO = '"DejaVu Sans Mono", "Ubuntu Mono", ui-monospace, monospace';
 const SANS = '"DejaVu Sans", "Ubuntu", system-ui, sans-serif';
-const LIME = '#c6ff3d';
-const ORANGE = '#ff7a1a';
-const CREAM = '#f4f1e6';
-const DIM = '#8b968f';
+const PIX = '"Press Start 2P", "DejaVu Sans Mono", monospace';
+
+function hexA(hex: string, alpha: number): string {
+  const h = hex.replace('#', '').trim();
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.padEnd(6, '0').slice(0, 6);
+  const n = Number.parseInt(full, 16);
+  if (!Number.isFinite(n)) return `rgba(198,255,61,${alpha})`;
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
 
 function wrapLines(
   ctx: CanvasRenderingContext2D,
@@ -61,22 +68,33 @@ function wrapLines(
   return lines;
 }
 
-function chip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, label: string, value: string, color: string): void {
+function chip(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  label: string,
+  value: string,
+  color: string,
+  theme: { surface: string; ink: string; dim: string; lime: string },
+): void {
   ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,0.035)';
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, 132, 18);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = DIM;
+  ctx.fillStyle = theme.surface;
+  ctx.strokeStyle = theme.ink;
+  ctx.globalAlpha = 0.95;
+  ctx.lineWidth = 3;
+  ctx.fillRect(x, y, w, 132);
+  ctx.strokeRect(x, y, w, 132);
+  ctx.fillStyle = theme.lime;
+  ctx.fillRect(x, y, w, 8);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = theme.dim;
   ctx.font = `700 22px ${MONO}`;
   ctx.textAlign = 'left';
-  ctx.fillText(label, x + 24, y + 44);
+  ctx.fillText(label, x + 24, y + 48);
   ctx.fillStyle = color;
   ctx.font = `800 54px ${MONO}`;
-  ctx.fillText(value, x + 24, y + 106);
+  ctx.fillText(value, x + 24, y + 112);
   ctx.restore();
 }
 
@@ -85,24 +103,33 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   canvas.height = H;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const T = readThemeColors();
+  const LIME = T.lime;
+  const ORANGE = T.orange;
+  const RED = T.red;
+  const CREAM = T.ink;
+  const DIM = T.dim;
+  const AMBER = '#ffd84d';
 
   // background
+  ctx.fillStyle = T.bg;
+  ctx.fillRect(0, 0, W, H);
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#070a09');
-  bg.addColorStop(0.6, '#0a100e');
-  bg.addColorStop(1, d.won ? '#141008' : '#160b09');
+  bg.addColorStop(0, hexA(T.surface, 0.4));
+  bg.addColorStop(0.6, hexA(T.bg, 0.2));
+  bg.addColorStop(1, hexA(d.won ? LIME : RED, 0.14));
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
   // glow
   const glow = ctx.createRadialGradient(W * 0.86, H * 0.1, 10, W * 0.86, H * 0.1, 620);
-  glow.addColorStop(0, d.won ? 'rgba(255,122,26,0.30)' : 'rgba(255,59,48,0.26)');
-  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  glow.addColorStop(0, hexA(d.won ? ORANGE : RED, 0.28));
+  glow.addColorStop(1, hexA(T.bg, 0));
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // grid
-  ctx.strokeStyle = 'rgba(198,255,61,0.045)';
+  // theme grid + CRT scanlines
+  ctx.strokeStyle = hexA(LIME, 0.07);
   ctx.lineWidth = 1;
   for (let x = 0; x <= W; x += 60) {
     ctx.beginPath();
@@ -116,11 +143,15 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
     ctx.lineTo(W, y);
     ctx.stroke();
   }
+  ctx.fillStyle = hexA('#000000', 0.055);
+  for (let y = 0; y <= H; y += 6) ctx.fillRect(0, y, W, 2);
 
-  // scanline-ish top bar
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  // top bar
+  ctx.fillStyle = T.surface;
   ctx.fillRect(0, 0, W, 88);
-  ctx.fillStyle = '#6f7c74';
+  ctx.fillStyle = hexA(CREAM, 0.25);
+  ctx.fillRect(0, 86, W, 3);
+  ctx.fillStyle = DIM;
   ctx.font = `700 26px ${MONO}`;
   ctx.textAlign = 'left';
   ctx.fillText('cooked@ubuntu:~$ ./result --share', 72, 56);
@@ -128,106 +159,110 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   ctx.fillStyle = LIME;
   ctx.fillText('COOKED', W - 72, 56);
 
-  // logo mark
+  // pixel flame mark (blocky, no curves)
   ctx.save();
-  ctx.translate(72, 132);
-  ctx.fillStyle = ORANGE;
-  ctx.beginPath();
-  ctx.moveTo(36, 0);
-  ctx.bezierCurveTo(40, 18, 66, 26, 64, 58);
-  ctx.bezierCurveTo(62, 82, 48, 94, 36, 100);
-  ctx.bezierCurveTo(24, 94, 10, 82, 8, 58);
-  ctx.bezierCurveTo(6, 34, 22, 26, 26, 8);
-  ctx.bezierCurveTo(30, 22, 36, 28, 40, 34);
-  ctx.bezierCurveTo(42, 22, 38, 10, 36, 0);
-  ctx.fill();
-  ctx.fillStyle = '#ffd84d';
-  ctx.beginPath();
-  ctx.ellipse(36, 70, 14, 24, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.translate(72, 128);
+  const block = 14;
+  const flame = [
+    '....X....',
+    '...XX....',
+    '..XXX..X.',
+    '.XXXX.XX.',
+    '.XXXXXXX.',
+    'XXXXXXXXX',
+    'XXXYYYXXX',
+    'XXYYYYYXX',
+    'XXYYYYYXX',
+    '.XXXXXXX.',
+    '..XXXXX..',
+  ];
+  flame.forEach((row, ry) => {
+    row.split('').forEach((c, rx) => {
+      if (c === '.') return;
+      ctx.fillStyle = c === 'Y' ? AMBER : ORANGE;
+      ctx.fillRect(rx * block, ry * block, block, block);
+    });
+  });
   ctx.restore();
 
   ctx.textAlign = 'left';
   ctx.fillStyle = DIM;
   ctx.font = `700 26px ${MONO}`;
-  ctx.fillText(d.won ? 'SEMESTER SURVIVED' : `COOKED ON DAY ${d.dayReached} OF 7`, 162, 176);
+  ctx.fillText(d.won ? 'SEMESTER SURVIVED' : `COOKED ON DAY ${d.dayReached} OF 7`, 178, 178);
 
-  // big verdict title (auto-fit)
-  ctx.fillStyle = d.won ? LIME : '#ff5a3d';
-  let titleSize = 148;
-  ctx.font = `800 ${titleSize}px ${SANS}`;
-  while (ctx.measureText(d.title).width > W - 144 && titleSize > 64) {
+  // big pixel verdict title (auto-fit)
+  ctx.fillStyle = d.won ? LIME : RED;
+  let titleSize = 84;
+  ctx.font = `400 ${titleSize}px ${PIX}`;
+  while (ctx.measureText(d.title).width > W - 144 && titleSize > 44) {
     titleSize -= 4;
-    ctx.font = `800 ${titleSize}px ${SANS}`;
+    ctx.font = `400 ${titleSize}px ${PIX}`;
   }
-  ctx.fillText(d.title, 66, 340);
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText(d.title, 66, 342);
+  // hard pixel shadow line under the title
+  ctx.fillStyle = hexA(CREAM, 0.28);
+  ctx.fillRect(72, 372, Math.min(W - 144, ctx.measureText(d.title).width), 5);
 
   // score row
   ctx.fillStyle = CREAM;
   ctx.font = `800 104px ${MONO}`;
-  ctx.fillText(String(d.score), 72, 486);
+  ctx.fillText(String(d.score), 72, 498);
   const scoreW = ctx.measureText(String(d.score)).width;
   ctx.fillStyle = DIM;
   ctx.font = `700 30px ${MONO}`;
-  ctx.fillText('PTS', 72 + scoreW + 20, 482);
+  ctx.fillText('PTS', 72 + scoreW + 20, 494);
 
   // near miss, right aligned
   ctx.textAlign = 'right';
-  ctx.fillStyle = d.won ? '#ffd84d' : ORANGE;
+  ctx.fillStyle = d.won ? AMBER : ORANGE;
   ctx.font = `700 30px ${MONO}`;
   const nmLines = wrapLines(ctx, d.nearMiss, 470, 2);
-  nmLines.forEach((line, i) => ctx.fillText(line, W - 72, 430 + i * 40));
+  nmLines.forEach((line, i) => ctx.fillText(line, W - 72, 442 + i * 40));
   ctx.textAlign = 'left';
 
   // divider
-  ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(72, 548);
-  ctx.lineTo(W - 72, 548);
-  ctx.stroke();
+  ctx.fillStyle = hexA(CREAM, 0.22);
+  ctx.fillRect(72, 560, W - 144, 3);
 
   // weak spot
   ctx.fillStyle = d.weakSpotFound ? ORANGE : DIM;
   ctx.font = `700 24px ${MONO}`;
-  ctx.fillText(d.weakSpotFound ? 'WEAK SPOT FOUND' : 'NO WEAK SPOT YET', 72, 606);
+  ctx.fillText(d.weakSpotFound ? 'WEAK SPOT FOUND' : 'NO WEAK SPOT YET', 72, 618);
   ctx.fillStyle = CREAM;
   ctx.font = `700 40px ${SANS}`;
   const wsLines = wrapLines(ctx, d.weakSpotLabel, W - 144, 2);
-  wsLines.forEach((line, i) => ctx.fillText(line, 72, 660 + i * 48));
+  wsLines.forEach((line, i) => ctx.fillText(line, 72, 672 + i * 48));
 
   // stat chips
-  const chipY = 760;
+  const chipY = 772;
   const chipW = (W - 144 - 2 * 24) / 3;
-  chip(ctx, 72, chipY, chipW, 'NOISE SWIPED', String(d.dismissed), LIME);
-  chip(ctx, 72 + chipW + 24, chipY, chipW, 'REAL KEPT', String(d.kept), '#7fe3ff');
-  chip(ctx, 72 + (chipW + 24) * 2, chipY, chipW, 'BEST COMBO', `x${d.maxCombo}`, '#ffd84d');
+  chip(ctx, 72, chipY, chipW, 'NOISE SWIPED', String(d.dismissed), LIME, { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
+  chip(ctx, 72 + chipW + 24, chipY, chipW, 'REAL KEPT', String(d.kept), '#7fe3ff', { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
+  chip(ctx, 72 + (chipW + 24) * 2, chipY, chipW, 'BEST COMBO', `x${d.maxCombo}`, AMBER, { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
 
   // autopsy
   ctx.fillStyle = DIM;
   ctx.font = `700 24px ${MONO}`;
-  ctx.fillText(`THE DAY-${d.dayReached} AUTOPSY`, 72, 964);
-  ctx.fillStyle = '#dfe4dd';
+  ctx.fillText(`THE DAY-${d.dayReached} AUTOPSY`, 72, 976);
+  ctx.fillStyle = CREAM;
   ctx.font = `400 33px ${SANS}`;
   const aLines = wrapLines(ctx, d.autopsy, W - 144, 5);
-  aLines.forEach((line, i) => ctx.fillText(line, 72, 1016 + i * 46));
+  aLines.forEach((line, i) => ctx.fillText(line, 72, 1028 + i * 46));
 
   // footer
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-  ctx.beginPath();
-  ctx.moveTo(72, 1244);
-  ctx.lineTo(W - 72, 1244);
-  ctx.stroke();
+  ctx.fillStyle = hexA(CREAM, 0.2);
+  ctx.fillRect(72, 1248, W - 144, 3);
   ctx.fillStyle = LIME;
   ctx.font = `700 25px ${MONO}`;
-  ctx.fillText('PLAY: cooked-game.vercel.app', 72, 1296);
+  ctx.fillText('PLAY: cooked-game.vercel.app', 72, 1298);
   ctx.fillStyle = DIM;
   ctx.font = `700 22px ${MONO}`;
   ctx.textAlign = 'right';
   const meta = `${d.isNewBest ? 'NEW BEST' : `BEST ${d.best}`} · ${d.streak}d streak · ${d.date}`;
-  ctx.fillText(meta, W - 72, 1295);
+  ctx.fillText(meta, W - 72, 1297);
   ctx.textAlign = 'left';
-  ctx.fillStyle = 'rgba(198,255,61,0.75)';
+  ctx.fillStyle = hexA(LIME, 0.85);
   ctx.font = `700 20px ${MONO}`;
   ctx.fillText(`AI mode: ${d.aiLabel}`, 72, 1332);
   ctx.textAlign = 'right';

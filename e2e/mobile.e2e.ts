@@ -29,6 +29,9 @@ test('mobile: title -> coping -> Day 1 round, keyboard hints hidden, no overflow
   await noOverflow(page);
 
   await page.click('#start-btn');
+  // First visit shows the 10-second interactive practice card; skip it here.
+  await expect(page.locator('.practice-screen')).toBeVisible();
+  await page.click('#practice-skip');
   await expect(page.locator('.cope-card')).toHaveCount(3);
   await noOverflow(page);
 

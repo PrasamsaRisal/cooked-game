@@ -1,0 +1,11 @@
+[
+  { "id": "mom", "name": "Mom", "trait": "always matters", "color": "#ff6b8a", "sprite": "mom" },
+  { "id": "sir", "name": "Sir", "trait": "red pen, zero mercy", "color": "#ff4433", "sprite": "sir" },
+  { "id": "friend", "name": "Group-chat Bro", "trait": "42 unread, 0 useful", "color": "#3ddc84", "sprite": "bro" },
+  { "id": "discord", "name": "Discord Gremlin", "trait": "pings at 2am", "color": "#8b96ff", "sprite": "gremlin" },
+  { "id": "reels", "name": "Reel Goblin", "trait": "never matters", "color": "#ff4d8d", "sprite": "goblin" },
+  { "id": "youtube", "name": "YouTube Rabbit", "trait": "one more video...", "color": "#ff3b30", "sprite": "rabbit" },
+  { "id": "college", "name": "Relative Auntie", "trait": "\"what after BE?\"", "color": "#ffb347", "sprite": "auntie" },
+  { "id": "teammate", "name": "Teammate", "trait": "asks at 11:59pm", "color": "#7fe3ff", "sprite": "teammate" },
+  { "id": "spam", "name": "Spam Bot", "trait": "URGENT!! bit.ly/...", "color": "#9aa7a0", "sprite": "spambot" }
+]

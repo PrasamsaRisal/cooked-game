@@ -1,5 +1,9 @@
 {
-  "order": ["groq", "gemini", "omniroute", "cerebras", "openrouter"],
+  "order": [
+    "groq",
+    "gemini",
+    "openrouter"
+  ],
   "timeoutMs": 3000,
   "retries": 1,
   "totalBudgetMs": 9000,

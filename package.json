@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "COOKED — a day-in-the-life browser game about studying in a college that gives you nothing.",
+  "description": "COOKED \u2014 a day-in-the-life browser game about studying in a college that gives you nothing.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:visual": "playwright test --project=visual",
     "sim": "vitest run tests/balance.test.ts --reporter=verbose",
     "check:keys": "node scripts/check-keys.mjs",
     "check:live": "node scripts/verify-live.mjs",
