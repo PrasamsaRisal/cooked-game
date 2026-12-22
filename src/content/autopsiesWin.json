@@ -1,0 +1,6 @@
+[
+  "You survived all 7 days and finished at {cooked}% cooked with {score} points. You swiped {noiseDismissed} noise pings and kept {mattersKept} real ones. The phone lost because you decided who was allowed to interrupt you.",
+  "Seven days, {score} points, {cooked}% on the meter, best combo ×{maxCombo}. You still kept {keptNoise} noise pings along the way. {weakSpotLabel} — the system knows, and it will be waiting on your next run.",
+  "Day 7, {cooked}% cooked, {score} points. {mattersKept} real messages kept, {keptNoise} distractions kept, {mattersMissed} things missed. Nobody gets out clean, but you got out. Same notification, different reaction, different ending.",
+  "Final day: {cooked}% on the oven, {score} points on the board. You dodged {noiseDismissed} noise pings and let {keptReels} reels through. That's not luck — that's a triage habit forming. Remote companies call that 'working independently'."
+]

@@ -3,13 +3,77 @@ import copings from '../src/content/copings.json';
 import pings from '../src/content/pings.json';
 import roasts from '../src/content/roasts.json';
 import autopsies from '../src/content/autopsies.json';
+import winAutopsies from '../src/content/autopsiesWin.json';
 import weakspots from '../src/content/weakspots.json';
 import titles from '../src/content/titles.json';
-import { buildFallbackAutopsy, fillTemplate } from '../src/game/fallback';
+import { buildFallbackAutopsy, buildFallbackRoast, fillTemplate } from '../src/game/fallback';
 import { ALLOWED, LIMITS, hasBadContent } from '../src/game/validate';
 import type { PoolPing, WeakSpotId } from '../src/game/types';
 
 const pool = pings as unknown as PoolPing[];
+
+describe('fallback copy picks the right register', () => {
+  it('a clean day never gets a "you opened 0 noise pings" roast', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const roast = buildFallbackRoast({ keptNoise: 0, swipedMatters: 0, expiredMatters: 0, mattersMissed: 0, keptUrgent: 0, keptReels: 0, noiseDismissed: 12, mattersKept: 10 }, seed);
+      expect(roast).not.toMatch(/\b0 noise\b|\b0 real\b/);
+    }
+  });
+
+  it('a day with mistakes only gets roasts whose numbers are non-zero', () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const roast = buildFallbackRoast({ keptNoise: 0, swipedMatters: 2, expiredMatters: 0, mattersMissed: 2, keptUrgent: 0, keptReels: 0, noiseDismissed: 9, mattersKept: 4 }, seed);
+      expect(roast).not.toMatch(/\b0 noise\b|\b0 real deadlines\b/);
+    }
+  });
+
+  it('win autopsies read like a win and stay inside the validator length limits', () => {
+    const win = winAutopsies as string[];
+    expect(win.length).toBeGreaterThanOrEqual(3);
+    const facts = {
+      day: 7,
+      cooked: 12,
+      sanity: 70,
+      score: 3100,
+      won: true,
+      daysSurvived: 7,
+      maxCombo: 19,
+      weakSpot: 'mom_avoider' as const,
+      keptNoise: 4,
+      swipedMatters: 1,
+      expiredMatters: 0,
+      mattersMissed: 1,
+      keptUrgent: 2,
+      keptReels: 2,
+      noiseDismissed: 53,
+      mattersKept: 41,
+    };
+    const seen = new Set<string>();
+    for (let i = 0; i < 20; i++) {
+      const text = buildFallbackAutopsy(facts, i);
+      expect(text).not.toMatch(/\{\w+\}/);
+      expect(text.length).toBeGreaterThanOrEqual(40);
+      expect(text.length).toBeLessThanOrEqual(420);
+      seen.add(text);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(3);
+    for (const t of seen) expect(t).not.toMatch(/meter hit|\{cooked\}% on Day/);
+  });
+
+  it('loss autopsies stay inside the validator length limits for every day', () => {
+    for (let day = 1; day <= 7; day++) {
+      for (let i = 0; i < 8; i++) {
+        const text = buildFallbackAutopsy(
+          { day, cooked: 100, sanity: 0, score: day * 240, won: false, daysSurvived: day - 1, maxCombo: day * 2, weakSpot: 'urgent_bait', keptNoise: 6, swipedMatters: 2, expiredMatters: 1, mattersMissed: 3, keptUrgent: 3, keptReels: 2, noiseDismissed: day * 5, mattersKept: day * 4 },
+          i,
+        );
+        expect(text).not.toMatch(/\{\w+\}/);
+        expect(text.length).toBeGreaterThanOrEqual(40);
+        expect(text.length).toBeLessThanOrEqual(420);
+      }
+    }
+  });
+});
 
 describe('content pool', () => {
   it('has enough handwritten pings, roasts, autopsies and weak-spot lines', () => {

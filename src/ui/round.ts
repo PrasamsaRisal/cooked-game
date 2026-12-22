@@ -42,6 +42,12 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
   const cfg = dayConfig(state.day);
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
   const copeHint = COPE_HINTS[coping] ?? COPE_HINTS.night_plan;
+  // Dev-only fast-forward for QA/E2E runs (?speed=3). Stripped from production builds.
+  const speed = (() => {
+    if (!import.meta.env.DEV) return 1;
+    const v = Number(new URLSearchParams(window.location.search).get('speed'));
+    return Number.isFinite(v) && v > 1 ? Math.min(6, v) : 1;
+  })();
 
   root.innerHTML = `
     <div class="screen game-screen${state.isStorm ? ' storm' : ''}" data-heat="0">
@@ -484,10 +490,11 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
     const dt = Math.min(60, Math.max(0, now - lastFrame));
     lastFrame = now;
     if (!roundEnded && !document.hidden) {
-      const events = tick(state, dt);
+      const simDt = dt * speed;
+      const events = tick(state, simDt);
       processEvents(events);
       updateFuses();
-      updateAtmosphere(dt);
+      updateAtmosphere(simDt);
     }
     if (!roundEnded) raf = requestAnimationFrame(frame);
   }

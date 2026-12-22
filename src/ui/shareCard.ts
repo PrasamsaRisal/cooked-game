@@ -8,6 +8,7 @@ export interface ShareCardData {
   dayReached: number;
   daysSurvived: number;
   weakSpotLabel: string;
+  weakSpotFound: boolean;
   autopsy: string;
   best: number;
   isNewBest: boolean;
@@ -187,9 +188,9 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   ctx.stroke();
 
   // weak spot
-  ctx.fillStyle = ORANGE;
+  ctx.fillStyle = d.weakSpotFound ? ORANGE : DIM;
   ctx.font = `700 24px ${MONO}`;
-  ctx.fillText('WEAK SPOT FOUND', 72, 606);
+  ctx.fillText(d.weakSpotFound ? 'WEAK SPOT FOUND' : 'NO WEAK SPOT YET', 72, 606);
   ctx.fillStyle = CREAM;
   ctx.font = `700 40px ${SANS}`;
   const wsLines = wrapLines(ctx, d.weakSpotLabel, W - 144, 2);
@@ -205,7 +206,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   // autopsy
   ctx.fillStyle = DIM;
   ctx.font = `700 24px ${MONO}`;
-  ctx.fillText(d.won ? 'THE AUTOPSY' : 'THE DAY-7 AUTOPSY', 72, 964);
+  ctx.fillText(`THE DAY-${d.dayReached} AUTOPSY`, 72, 964);
   ctx.fillStyle = '#dfe4dd';
   ctx.font = `400 33px ${SANS}`;
   const aLines = wrapLines(ctx, d.autopsy, W - 144, 5);
@@ -218,13 +219,13 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   ctx.lineTo(W - 72, 1244);
   ctx.stroke();
   ctx.fillStyle = LIME;
-  ctx.font = `700 26px ${MONO}`;
+  ctx.font = `700 25px ${MONO}`;
   ctx.fillText('PLAY: cooked-game.vercel.app', 72, 1296);
   ctx.fillStyle = DIM;
-  ctx.font = `700 24px ${MONO}`;
+  ctx.font = `700 22px ${MONO}`;
   ctx.textAlign = 'right';
-  const meta = `${d.isNewBest ? 'NEW BEST · ' : `BEST ${d.best} · `}STREAK ${d.streak}d · ${d.date}`;
-  ctx.fillText(meta, W - 72, 1296);
+  const meta = `${d.isNewBest ? 'NEW BEST' : `BEST ${d.best}`} · ${d.streak}d streak · ${d.date}`;
+  ctx.fillText(meta, W - 72, 1295);
   ctx.textAlign = 'left';
   ctx.fillStyle = 'rgba(198,255,61,0.75)';
   ctx.font = `700 20px ${MONO}`;

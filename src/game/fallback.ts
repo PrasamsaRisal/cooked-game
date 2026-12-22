@@ -1,13 +1,17 @@
 import pingsRaw from '../content/pings.json';
 import roastsRaw from '../content/roasts.json';
+import cleanRoastsRaw from '../content/roastsClean.json';
 import autopsiesRaw from '../content/autopsies.json';
+import winAutopsiesRaw from '../content/autopsiesWin.json';
 import weakspotsRaw from '../content/weakspots.json';
 import { createRng, type Rng } from './rng';
 import type { AutopsyFacts, Bias, DayPlan, PoolPing, Slot, WeakSpotId } from './types';
 
 export const PING_POOL = pingsRaw as unknown as PoolPing[];
 export const ROASTS = roastsRaw as unknown as string[];
+export const CLEAN_ROASTS = cleanRoastsRaw as unknown as string[];
 export const AUTOPSIES = autopsiesRaw as unknown as string[];
+export const WIN_AUTOPSIES = winAutopsiesRaw as unknown as string[];
 export const WEAKSPOTS = weakspotsRaw as unknown as Record<
   WeakSpotId,
   { label: string; line: string; short: string }
@@ -87,7 +91,7 @@ export function buildFallbackDay(slots: Slot[], ctx: FallbackDayContext): DayPla
   });
   const weak = WEAKSPOTS[ctx.weakSpot] ?? WEAKSPOTS.none;
   const vars = statsVars(ctx.stats);
-  const roast = fillTemplate(rng.pick(ROASTS), vars);
+  const roast = fillTemplate(pickRoastTemplate(vars, rng), vars);
   return {
     source: 'fallback',
     provider: null,
@@ -99,7 +103,24 @@ export function buildFallbackDay(slots: Slot[], ctx: FallbackDayContext): DayPla
 
 export function buildFallbackRoast(stats: FallbackStats | undefined, seed: number): string {
   const rng = createRng((seed ^ 0x51ed270b) >>> 0);
-  return fillTemplate(rng.pick(ROASTS), statsVars(stats));
+  const vars = statsVars(stats);
+  return fillTemplate(pickRoastTemplate(vars, rng), vars);
+}
+
+/** Count placeholders that only make sense when the number is non-zero. */
+const NONZERO_VARS = ['keptNoise', 'swipedMatters', 'expiredMatters', 'mattersKept', 'noiseDismissed'] as const;
+
+/**
+ * Picks a roast that does not read "You opened 0 noise pings" on a clean day.
+ * The AI roast goes through validation only; the handwritten fallback stays honest.
+ */
+function pickRoastTemplate(vars: Record<string, string | number | boolean>, rng: Rng): string {
+  const mistakes = Number(vars.keptNoise) + Number(vars.swipedMatters) + Number(vars.expiredMatters);
+  if (mistakes === 0) return rng.pick(CLEAN_ROASTS);
+  const eligible = ROASTS.filter((t) =>
+    NONZERO_VARS.every((k) => !t.includes(`{${k}}`) || Number(vars[k]) > 0),
+  );
+  return rng.pick(eligible.length > 0 ? eligible : ROASTS);
 }
 
 export function autopsyVars(facts: AutopsyFacts): Record<string, string | number | boolean> {
@@ -111,11 +132,12 @@ export function autopsyVars(facts: AutopsyFacts): Record<string, string | number
   };
 }
 
-/** Handwritten autopsy template filled with the run's real numbers. */
+/** Handwritten autopsy template filled with the run's real numbers (win and loss pools differ). */
 export function buildFallbackAutopsy(facts: AutopsyFacts, indexSeed = 0): string {
+  const templates = facts.won ? WIN_AUTOPSIES : AUTOPSIES;
   const idx =
-    Math.abs(facts.keptNoise + facts.day + facts.mattersMissed + indexSeed) % AUTOPSIES.length;
-  return fillTemplate(AUTOPSIES[idx], autopsyVars(facts));
+    Math.abs(facts.keptNoise + facts.day + facts.mattersMissed + facts.maxCombo + indexSeed) % templates.length;
+  return fillTemplate(templates[idx], autopsyVars(facts));
 }
 
 export function weakSpotLabel(id: WeakSpotId): string {

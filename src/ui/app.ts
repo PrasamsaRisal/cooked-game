@@ -390,6 +390,9 @@ export class App {
       startCooked,
     });
 
+    // Dev-only QA hook: lets the screenshot/E2E script read the round state. Stripped from production builds.
+    if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__cookedState = state;
+
     this.cleanupCurrent();
     const handle = mountRound({
       root: this.root,
@@ -603,6 +606,7 @@ export class App {
       dayReached,
       daysSurvived: facts.daysSurvived,
       weakSpotLabel: (WEAKSPOTS[run.weakSpot] ?? WEAKSPOTS.none).label,
+      weakSpotFound: run.weakSpot !== 'none',
       autopsy: fallbackAutopsy.autopsy,
       best: best.score,
       isNewBest,
