@@ -11,6 +11,7 @@
     "test": "vitest run",
     "sim": "vitest run tests/balance.test.ts --reporter=verbose",
     "check:keys": "node scripts/check-keys.mjs",
+    "check:live": "node scripts/verify-live.mjs",
     "check:secrets": "node scripts/secrets-check.mjs"
   },
   "engines": {
