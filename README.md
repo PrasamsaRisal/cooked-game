@@ -216,6 +216,7 @@ src/
   content/                         pings, roasts, autopsies, weakspots, copings, titles
   styles.css                       cookedOS terminal / Ubuntu phone visual system
 tests/       rng, content, slots, engine, scoring, weakspot, validate, api, client, balance (132 tests)
+e2e/         Playwright specs: play.e2e.ts (winning + loss runs), mobile.e2e.ts
 ```
 
 ### Juice & accessibility
@@ -236,11 +237,17 @@ git clone <your-repo-url> cooked-game
 cd cooked-game
 npm install
 npm run dev            # http://localhost:5173 — game + local /api middleware
-npm test               # 132 tests
+npm test               # 132 unit/integration tests (Vitest)
 npm run sim            # balance table
 npm run build          # tsc --noEmit && vite build
 npm run preview        # serve dist/
+
+npx playwright install chromium   # one-time browser download for the E2E suite
+npm run test:e2e       # 3 Playwright tests, real UI: full 7-day win, loss run, mobile layout
+npx playwright show-report        # HTML report after a failure (trace + screenshot attached)
 ```
+
+The Playwright suite starts its own Vite dev server on port **5174** (so it never collides with `npm run dev` on 5173), drives the game through title, coping picks, all rounds, debriefs and result with the real keyboard controls, and uses the dev-only `?speed=` fast-forward + `window.__cookedState` hooks. Those hooks are stripped from production builds. Use `npm run test:e2e -- --headed` to watch it play.
 
 ### AI keys (optional)
 

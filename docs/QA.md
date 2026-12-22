@@ -8,6 +8,7 @@ Everything below was executed against this repo on the hackathon day. Screenshot
 |---|---|---|
 | Typecheck + production build | `npm run build` | passes; bundle ~80 kB JS / 30 kB CSS (≈26 kB + 7 kB gzip), no dev hooks in `dist/` |
 | Unit + integration tests | `npm test` | **132 passed** in 10 files |
+| Playwright E2E (headless Chromium) | `npm run test:e2e` | **3 passed** (~1.5 min): full winning run (7 days → Remote-Ready / Well Done, debrief weak-spot card and AI status strip, share canvas 1080×1350 drawn, best score + streak persisted, restart → coping → title), loss run (Day-1 sloppy play → **WEAK SPOT FOUND** debrief, then keep-everything → Fully Cooked with `COOKED ON DAY n/7`, real autopsy numbers, no placeholders), mobile Pixel 7 (title → coping → Day 1 round, keyboard hint hidden, no horizontal overflow). Zero page errors / console errors in all three. |
 | Balance simulation | `npm run sim` | perfect 100% Remote-Ready, focused 82% Remote-Ready, average 75% win (mostly Well Done, 4% Remote-Ready), distracted 3% win; days 12–25s; winning run ≈129s active |
 | Secret scan | `npm run check:secrets` | passes, scans repo + `dist/` for key-shaped strings |
 | Key check (no keys) | `npm run check:keys` | prints only `missing` per variable and `skipped` per provider; no values printed |
