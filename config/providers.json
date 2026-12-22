@@ -1,0 +1,58 @@
+{
+  "order": ["groq", "gemini", "omniroute", "cerebras", "openrouter"],
+  "timeoutMs": 3000,
+  "retries": 1,
+  "totalBudgetMs": 9000,
+  "providers": {
+    "groq": {
+      "label": "Groq",
+      "kind": "openai",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "openai/gpt-oss-20b",
+      "envKey": "GROQ_API_KEY",
+      "envModel": "GROQ_MODEL",
+      "tokenParam": "max_completion_tokens",
+      "reasoningEffort": "low"
+    },
+    "gemini": {
+      "label": "Gemini",
+      "kind": "gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-3.5-flash-lite",
+      "envKey": "GEMINI_API_KEY",
+      "envModel": "GEMINI_MODEL"
+    },
+    "omniroute": {
+      "label": "OmniRoute",
+      "kind": "openai",
+      "baseUrlEnv": "OMNIROUTE_BASE_URL",
+      "model": "gpt-4o-mini",
+      "envKey": "OMNIROUTE_API_KEY",
+      "envModel": "OMNIROUTE_MODEL",
+      "tokenParam": "max_tokens"
+    },
+    "cerebras": {
+      "label": "Cerebras",
+      "kind": "openai",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "model": "gpt-oss-120b",
+      "envKey": "CEREBRAS_API_KEY",
+      "envModel": "CEREBRAS_MODEL",
+      "tokenParam": "max_completion_tokens",
+      "reasoningEffort": "low"
+    },
+    "openrouter": {
+      "label": "OpenRouter",
+      "kind": "openai",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "model": "google/gemma-4-31b-it:free",
+      "envKey": "OPENROUTER_API_KEY",
+      "envModel": "OPENROUTER_MODEL",
+      "tokenParam": "max_tokens",
+      "extraHeaders": {
+        "HTTP-Referer": "https://cooked-game.vercel.app",
+        "X-Title": "COOKED"
+      }
+    }
+  }
+}

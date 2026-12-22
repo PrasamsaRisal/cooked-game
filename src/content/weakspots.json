@@ -1,0 +1,32 @@
+{
+  "none": {
+    "label": "No clear weak spot yet",
+    "line": "Balanced so far. Tomorrow's pings stay generic — for now.",
+    "short": "no clear weak spot yet"
+  },
+  "mom_avoider": {
+    "label": "You ignore Mom when she doesn't look like a notification",
+    "line": "Mom's messages will start hiding inside noisy apps tomorrow.",
+    "short": "you swipe Mom when she wears a discount-app costume"
+  },
+  "urgent_bait": {
+    "label": "You open anything that says URGENT",
+    "line": "Fake URGENT pings will multiply tomorrow. Read the sender, not the caps.",
+    "short": "you open anything that screams URGENT"
+  },
+  "reel_addict": {
+    "label": "Reels, YouTube and Discord still have your number",
+    "line": "More reel bait is coming tomorrow. Swipe first, feel later.",
+    "short": "you keep reels, YouTube and Discord pings"
+  },
+  "sir_avoider": {
+    "label": "Deadlines from Sir get swiped like spam",
+    "line": "Sir's messages will arrive in unexpected places tomorrow. Check the sender.",
+    "short": "you swipe Sir's deadlines when they look boring"
+  },
+  "deadline_ghoster": {
+    "label": "You let real deadlines quietly expire",
+    "line": "Real messages will come with shorter fuses tomorrow. Act before the bar runs out.",
+    "short": "you let real deadlines expire"
+  }
+}

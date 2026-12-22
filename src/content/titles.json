@@ -1,0 +1,8 @@
+{
+  "win": [
+    { "id": "remote_ready", "min": 2000, "label": "Remote-Ready", "blurb": "You survived the week and shipped. Update the LinkedIn headline." },
+    { "id": "well_done", "min": 1300, "label": "Well Done", "blurb": "Cooked evenly. A little more focus and the offer is yours." },
+    { "id": "lightly_toasted", "min": 0, "label": "Lightly Toasted", "blurb": "You made it out. Barely. One more run won't hurt." }
+  ],
+  "loss": { "id": "fully_cooked", "min": 999999, "label": "Fully Cooked", "blurb": "The notifications won today. They won't see tomorrow coming." }
+}

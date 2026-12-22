@@ -1,0 +1,125 @@
+import pingsRaw from '../content/pings.json';
+import roastsRaw from '../content/roasts.json';
+import autopsiesRaw from '../content/autopsies.json';
+import weakspotsRaw from '../content/weakspots.json';
+import { createRng, type Rng } from './rng';
+import type { AutopsyFacts, Bias, DayPlan, PoolPing, Slot, WeakSpotId } from './types';
+
+export const PING_POOL = pingsRaw as unknown as PoolPing[];
+export const ROASTS = roastsRaw as unknown as string[];
+export const AUTOPSIES = autopsiesRaw as unknown as string[];
+export const WEAKSPOTS = weakspotsRaw as unknown as Record<
+  WeakSpotId,
+  { label: string; line: string; short: string }
+>;
+
+export interface FallbackStats {
+  keptNoise?: number;
+  swipedMatters?: number;
+  expiredMatters?: number;
+  mattersMissed?: number;
+  keptUrgent?: number;
+  keptReels?: number;
+  noiseDismissed?: number;
+  mattersKept?: number;
+}
+
+export function fillTemplate(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => {
+    const v = vars[key];
+    return v === undefined ? match : String(v);
+  });
+}
+
+/**
+ * Picks a handwritten ping for a code-built slot. Tries an exact archetype match
+ * first, then relaxes gracefully so every legal slot always resolves to content.
+ */
+export function pickPoolPing(pool: PoolPing[], slot: Slot, usedIds: Set<string>, rng: Rng): PoolPing {
+  const bias = slot.bias ?? null;
+  const tiers: Array<(p: PoolPing) => boolean> = [
+    (p) => p.truth === slot.truth && p.sender_type === slot.sender_type && p.style === slot.style && (p.bias ?? null) === bias,
+    (p) => p.truth === slot.truth && p.sender_type === slot.sender_type && p.style === slot.style && (p.bias ?? null) === null,
+    (p) => p.truth === slot.truth && p.style === slot.style && (p.bias ?? null) === null,
+    (p) => p.truth === slot.truth && p.sender_type === slot.sender_type && (p.bias ?? null) === (bias ?? null),
+    (p) => p.truth === slot.truth && (p.bias ?? null) === null,
+    (p) => p.truth === slot.truth,
+    () => true,
+  ];
+
+  for (const test of tiers) {
+    const all = pool.filter(test);
+    if (all.length === 0) continue;
+    const fresh = all.filter((p) => !usedIds.has(p.id));
+    return rng.pick(fresh.length > 0 ? fresh : all);
+  }
+  return rng.pick(pool);
+}
+
+function statsVars(stats?: FallbackStats): Record<string, number> {
+  return {
+    keptNoise: stats?.keptNoise ?? 0,
+    swipedMatters: stats?.swipedMatters ?? 0,
+    expiredMatters: stats?.expiredMatters ?? 0,
+    mattersMissed: stats?.mattersMissed ?? (stats?.swipedMatters ?? 0) + (stats?.expiredMatters ?? 0),
+    keptUrgent: stats?.keptUrgent ?? 0,
+    keptReels: stats?.keptReels ?? 0,
+    noiseDismissed: stats?.noiseDismissed ?? 0,
+    mattersKept: stats?.mattersKept ?? 0,
+  };
+}
+
+export interface FallbackDayContext {
+  day: number;
+  weakSpot: WeakSpotId;
+  seed: number;
+  stats?: FallbackStats;
+}
+
+/** Handwritten fallback roster for a whole day. Same output shape as the live AI. */
+export function buildFallbackDay(slots: Slot[], ctx: FallbackDayContext): DayPlan {
+  const rng = createRng((ctx.seed ^ Math.imul(ctx.day, 0x85ebca6b) ^ 0x1f123bb5) >>> 0);
+  const used = new Set<string>();
+  const notifications = slots.map((slot) => {
+    const p = pickPoolPing(PING_POOL, slot, used, rng);
+    used.add(p.id);
+    return { id: slot.id, sender: p.sender, text: p.text, why: p.why };
+  });
+  const weak = WEAKSPOTS[ctx.weakSpot] ?? WEAKSPOTS.none;
+  const vars = statsVars(ctx.stats);
+  const roast = fillTemplate(rng.pick(ROASTS), vars);
+  return {
+    source: 'fallback',
+    provider: null,
+    notifications,
+    weak_spot_line: weak.line,
+    roast,
+  };
+}
+
+export function buildFallbackRoast(stats: FallbackStats | undefined, seed: number): string {
+  const rng = createRng((seed ^ 0x51ed270b) >>> 0);
+  return fillTemplate(rng.pick(ROASTS), statsVars(stats));
+}
+
+export function autopsyVars(facts: AutopsyFacts): Record<string, string | number> {
+  const weak = WEAKSPOTS[facts.weakSpot] ?? WEAKSPOTS.none;
+  return {
+    ...facts,
+    weakSpotLabel: weak.label,
+    weakSpotShort: weak.short,
+  };
+}
+
+/** Handwritten autopsy template filled with the run's real numbers. */
+export function buildFallbackAutopsy(facts: AutopsyFacts, indexSeed = 0): string {
+  const idx =
+    Math.abs(facts.keptNoise + facts.day + facts.mattersMissed + indexSeed) % AUTOPSIES.length;
+  return fillTemplate(AUTOPSIES[idx], autopsyVars(facts));
+}
+
+export function weakSpotLabel(id: WeakSpotId): string {
+  return (WEAKSPOTS[id] ?? WEAKSPOTS.none).label;
+}
+
+export const BIAS_KEYS: Bias[] = ['mom_avoider', 'urgent_bait', 'reel_addict', 'sir_avoider', 'deadline_ghoster'];

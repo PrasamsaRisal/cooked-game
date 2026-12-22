@@ -1,0 +1,23 @@
+[
+  {
+    "id": "phone_away",
+    "name": "Phone in another room",
+    "desc": "Fewer pings reach you. The real ones arrive late.",
+    "effect": "35% fewer pings · matters pings lose 2s of fuse",
+    "tag": "DISCIPLINE"
+  },
+  {
+    "id": "night_plan",
+    "name": "Night-before plan",
+    "desc": "You wrote tomorrow's list before sleeping. The morning is calm.",
+    "effect": "First 8s: calm spawns · ×1.3 score on early calls",
+    "tag": "PREP"
+  },
+  {
+    "id": "study_partner",
+    "name": "Study partner",
+    "desc": "You body-double with a friend. Noise gets filtered. It costs energy.",
+    "effect": "Noise pings halved · start the day +5% cooked",
+    "tag": "ACCOUNTABILITY"
+  }
+]
