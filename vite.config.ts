@@ -8,9 +8,10 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
  */
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
-    const chunks: Buffer[] = [];
-    req.on('data', (c: Buffer | string) => chunks.push(typeof c === 'string' ? Buffer.from(c) : c));
-    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    const chunks: string[] = [];
+    req.setEncoding('utf8');
+    req.on('data', (c: string) => chunks.push(c));
+    req.on('end', () => resolve(chunks.join('')));
     req.on('error', reject);
   });
 }

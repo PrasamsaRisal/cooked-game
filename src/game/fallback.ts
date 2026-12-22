@@ -24,7 +24,7 @@ export interface FallbackStats {
   mattersKept?: number;
 }
 
-export function fillTemplate(template: string, vars: Record<string, string | number>): string {
+export function fillTemplate(template: string, vars: Record<string, string | number | boolean>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => {
     const v = vars[key];
     return v === undefined ? match : String(v);
@@ -102,7 +102,7 @@ export function buildFallbackRoast(stats: FallbackStats | undefined, seed: numbe
   return fillTemplate(rng.pick(ROASTS), statsVars(stats));
 }
 
-export function autopsyVars(facts: AutopsyFacts): Record<string, string | number> {
+export function autopsyVars(facts: AutopsyFacts): Record<string, string | number | boolean> {
   const weak = WEAKSPOTS[facts.weakSpot] ?? WEAKSPOTS.none;
   return {
     ...facts,

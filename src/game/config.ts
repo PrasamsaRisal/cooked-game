@@ -17,14 +17,16 @@ export interface DayConfig {
   storm?: boolean;
 }
 
+// Each day is tuned for ~19–21s of neutral play (roughly 2.5 minutes for all 7 days
+// including debriefs). Difficulty ramps through fuse length, spawn cadence and traps.
 export const DAYS: DayConfig[] = [
-  { day: 1, label: 'Monday', tag: 'Syllabus PDFs and a dream', noise: 7, matters: 4, traps: 1, trapMatters: 0, spawnMs: 1600, ttlMs: 5200, maxVisible: 5 },
-  { day: 2, label: 'Tuesday', tag: 'The group chat wakes up', noise: 7, matters: 4, traps: 1, trapMatters: 0, spawnMs: 1450, ttlMs: 5000, maxVisible: 5 },
-  { day: 3, label: 'Wednesday', tag: "'Sir wants to see you'", noise: 6, matters: 4, traps: 2, trapMatters: 1, spawnMs: 1300, ttlMs: 4800, maxVisible: 5 },
-  { day: 4, label: 'Thursday', tag: 'Lab report due yesterday', noise: 6, matters: 4, traps: 2, trapMatters: 1, spawnMs: 1150, ttlMs: 4600, maxVisible: 5 },
-  { day: 5, label: 'Friday', tag: 'Everyone is suddenly urgent', noise: 5, matters: 4, traps: 3, trapMatters: 2, spawnMs: 1000, ttlMs: 4300, maxVisible: 5 },
-  { day: 6, label: 'Saturday', tag: 'Placement? Never heard of her', noise: 5, matters: 4, traps: 3, trapMatters: 2, spawnMs: 900, ttlMs: 4000, maxVisible: 6 },
-  { day: 7, label: 'Exam Week', tag: 'Everything is due. Everyone is lying.', noise: 6, matters: 4, traps: 6, trapMatters: 3, spawnMs: 700, ttlMs: 3600, maxVisible: 6, storm: true },
+  { day: 1, label: 'Monday', tag: 'Syllabus PDFs and a dream', noise: 9, matters: 5, traps: 1, trapMatters: 0, spawnMs: 1350, ttlMs: 5200, maxVisible: 5 },
+  { day: 2, label: 'Tuesday', tag: 'The group chat wakes up', noise: 9, matters: 5, traps: 1, trapMatters: 0, spawnMs: 1250, ttlMs: 5000, maxVisible: 5 },
+  { day: 3, label: 'Wednesday', tag: "'Sir wants to see you'", noise: 8, matters: 5, traps: 2, trapMatters: 1, spawnMs: 1250, ttlMs: 4800, maxVisible: 5 },
+  { day: 4, label: 'Thursday', tag: 'Lab report due yesterday', noise: 8, matters: 5, traps: 2, trapMatters: 1, spawnMs: 1200, ttlMs: 4600, maxVisible: 5 },
+  { day: 5, label: 'Friday', tag: 'Everyone is suddenly urgent', noise: 8, matters: 5, traps: 4, trapMatters: 2, spawnMs: 1200, ttlMs: 4200, maxVisible: 5 },
+  { day: 6, label: 'Saturday', tag: 'Placement? Never heard of her', noise: 8, matters: 5, traps: 4, trapMatters: 2, spawnMs: 1150, ttlMs: 3900, maxVisible: 5 },
+  { day: 7, label: 'Exam Week', tag: 'Everything is due. Everyone is lying.', noise: 10, matters: 5, traps: 5, trapMatters: 3, spawnMs: 950, ttlMs: 3400, maxVisible: 6, storm: true },
 ];
 
 export function dayConfig(day: number): DayConfig {
