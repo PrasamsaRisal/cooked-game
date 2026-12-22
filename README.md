@@ -187,6 +187,8 @@ All numbers live in `RULES` in `src/game/config.ts`.
 
 The test suite asserts these properties (perfect always wins + Remote-Ready, distracted mostly loses, average has a real spread with losses late in the week, days stay within 11–28s, a winning run is 100–170s of active play) so future tuning can't silently flatten the difficulty curve.
 
+Headless-Chrome QA runs (win path, loss path, stubbed live-AI path, mobile + desktop, production preview build) are written up in [`docs/QA.md`](docs/QA.md).
+
 ---
 
 ## Tech & project layout
