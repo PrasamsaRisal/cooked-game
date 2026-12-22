@@ -3,7 +3,7 @@
     "id": "phone_away",
     "name": "Phone in another room",
     "desc": "Fewer pings reach you. The real ones arrive late.",
-    "effect": "35% fewer pings · matters pings lose 2s of fuse",
+    "effect": "35% fewer pings · matters pings lose 1.8s of fuse",
     "tag": "DISCIPLINE"
   },
   {
