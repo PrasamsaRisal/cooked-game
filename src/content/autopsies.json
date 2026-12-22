@@ -1,5 +1,5 @@
 [
-  "You kept {keptNoise} noise pings, including {keptUrgent} that screamed URGENT, and swiped or dropped {mattersMissed} that actually mattered. {weakSpotLabel} — that's not a personality, that's a pattern. The meter hit {cooked}% on Day {day}, and honestly it had help.",
+  "You kept {keptNoise} noise pings while the oven climbed, and swiped or dropped {mattersMissed} that actually mattered. {weakSpotLabel} — that's not a personality, that's a pattern. The meter hit {cooked}% on Day {day}, and honestly it had help.",
   "Day {day} ended at {cooked}% cooked. {keptNoise} noise pings got opened, {expiredMatters} real ones timed out, and {swipedMatters} people you actually know got swiped. The common thread: {weakSpotShort}. You were not out of time; you were out of attention.",
   "Somewhere between noise ping number {keptNoise} and the deadline you let expire, the meter crossed the line. {noiseDismissed} good swipes and {mattersKept} good keeps prove you can do it. What broke the run on Day {day}: {weakSpotLabel}.",
   "The run got cooked at {cooked}% on Day {day} with {score} points. You dodged {noiseDismissed} noise pings and kept {mattersKept} real ones — the system works when you do. What broke it: {weakSpotLabel}. Same notification, different reaction, different ending.",

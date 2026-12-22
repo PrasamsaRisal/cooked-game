@@ -35,6 +35,24 @@ export function fillTemplate(template: string, vars: Record<string, string | num
   });
 }
 
+
+/**
+ * Handwritten templates say "{n} noise pings" etc. When the number is exactly 1,
+ * fix the noun so the fallback copy reads like a person wrote it.
+ */
+export function fixPlurals(text: string): string {
+  return text
+    .replace(/\b1 noise pings\b/g, '1 noise ping')
+    .replace(/\b1 real ones\b/g, '1 real one')
+    .replace(/\b1 real deadlines\b/g, '1 real deadline')
+    .replace(/\b1 real messages\b/g, '1 real message')
+    .replace(/\b1 people\b/g, '1 person')
+    .replace(/\b1 reel replies\b/g, '1 reel reply')
+    .replace(/\b1 minutes\b/g, '1 minute')
+    .replace(/\b1 distractions\b/g, '1 distraction')
+    .replace(/\b1 things\b/g, '1 thing');
+}
+
 /**
  * Picks a handwritten ping for a code-built slot. Tries an exact archetype match
  * first, then relaxes gracefully so every legal slot always resolves to content.
@@ -91,7 +109,7 @@ export function buildFallbackDay(slots: Slot[], ctx: FallbackDayContext): DayPla
   });
   const weak = WEAKSPOTS[ctx.weakSpot] ?? WEAKSPOTS.none;
   const vars = statsVars(ctx.stats);
-  const roast = fillTemplate(pickRoastTemplate(vars, rng), vars);
+  const roast = fixPlurals(fillTemplate(pickRoastTemplate(vars, rng), vars));
   return {
     source: 'fallback',
     provider: null,
@@ -104,7 +122,7 @@ export function buildFallbackDay(slots: Slot[], ctx: FallbackDayContext): DayPla
 export function buildFallbackRoast(stats: FallbackStats | undefined, seed: number): string {
   const rng = createRng((seed ^ 0x51ed270b) >>> 0);
   const vars = statsVars(stats);
-  return fillTemplate(pickRoastTemplate(vars, rng), vars);
+  return fixPlurals(fillTemplate(pickRoastTemplate(vars, rng), vars));
 }
 
 /** Count placeholders that only make sense when the number is non-zero. */
@@ -137,7 +155,7 @@ export function buildFallbackAutopsy(facts: AutopsyFacts, indexSeed = 0): string
   const templates = facts.won ? WIN_AUTOPSIES : AUTOPSIES;
   const idx =
     Math.abs(facts.keptNoise + facts.day + facts.mattersMissed + facts.maxCombo + indexSeed) % templates.length;
-  return fillTemplate(templates[idx], autopsyVars(facts));
+  return fixPlurals(fillTemplate(templates[idx], autopsyVars(facts)));
 }
 
 export function weakSpotLabel(id: WeakSpotId): string {
