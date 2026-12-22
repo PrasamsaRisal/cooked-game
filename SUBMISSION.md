@@ -56,7 +56,7 @@ And the hard part isn't just ignoring distractions once. It's that my habits cha
 - **Server:** two Vercel serverless functions (`/api/notifications`, `/api/autopsy`) that share code with a Vite dev middleware, so `npm run dev` runs the real API locally. Keys live only in `process.env` on the server. The provider chain, per-call timeout (3s), one retry, total budget (9s), JSON extraction and strict validation are all plain TypeScript with no SDK dependencies.
 - **Validation is the contract:** the model must return exactly one item per slot id, exact key sets, sender ≤ 24, text ≤ 80, why ≤ 140, weak-spot line ≤ 120, roast ≤ 160, autopsy 40–420 chars, no angle brackets or blocked words. Anything else → provider failed → retry / next provider / fallback.
 - **Content:** 66 handwritten pings, 24 + 6 roasts, 5 + 4 autopsy templates, 6 weak-spot entries, 3 coping moves — all in JSON, with a content test that proves every fallback lookup the slot generator can ask for has a match for every weak spot.
-- **Tests:** 121 Vitest tests covering RNG determinism, content invariants, slot generation and coping effects, engine timing/expiry/overflow/score/combo/win-lose, scoring and titles, weak-spot detection, request + response validation, and the API layer (provider order, retry vs hard-fail, timeout, budget exhaustion, malformed JSON, schema violations, Gemini request shape, no key leakage). A **balance simulation** runs 240 seeded runs per player profile to tune day length, overnight carry and title thresholds.
+- **Tests:** 132 Vitest tests covering RNG determinism, content invariants, slot generation and coping effects, engine timing/expiry/overflow/score/combo/win-lose, scoring and titles, weak-spot detection, request + response validation, the API layer (provider order, retry vs hard-fail, timeout, budget exhaustion, malformed JSON, schema violations, Gemini request shape, no key leakage) and the browser AI client (payload builders, live/fallback paths, timeout abort, local fallback). A **balance simulation** runs 240 seeded runs per player profile to tune day length, overnight carry and title thresholds.
 - **Secrets hygiene:** a script prints only set/missing per env var and `OK`/`FAILED` per provider; another scans the repo and `dist/` for key-shaped strings before every push; `.env` is git-ignored and never read or logged.
 
 ### Challenges
@@ -77,7 +77,7 @@ And the hard part isn't just ignoring distractions once. It's that my habits cha
 
 - **Play:** `TO ADD` (works with AI off; add keys on Vercel for live mode)
 - **Code:** `TO ADD`
-- **Run locally:** `npm install && npm run dev` → http://localhost:5173. `npm test` (121 tests), `npm run sim` (balance table).
+- **Run locally:** `npm install && npm run dev` → http://localhost:5173. `npm test` (132 tests), `npm run sim` (balance table).
 - **Optional:** copy `.env.example` to `.env` and add any of `GROQ_API_KEY`, `GEMINI_API_KEY`, `CEREBRAS_API_KEY`, `OPENROUTER_API_KEY` (or `OMNIROUTE_BASE_URL` + `OMNIROUTE_API_KEY`); `npm run check:keys` confirms live mode without printing a key.
 
 ---
@@ -121,8 +121,9 @@ And the hard part isn't just ignoring distractions once. It's that my habits cha
 ## Pre-submit checklist
 
 - [ ] `.env` filled locally (if live mode wanted) and `npm run check:keys` shows `OK` for at least one provider
-- [ ] `npm test` green (121 tests), `npm run sim` reviewed
+- [ ] `npm test` green (132 tests), `npm run sim` reviewed
 - [ ] `npm run check:secrets` passes, `npm run build` succeeds
+- [ ] `npm run check:live -- <deployed-url>` prints healthy page + notifications + autopsy
 - [ ] `.env` NOT committed (`git ls-files | grep -c '^\.env$'` → 0)
 - [ ] Public GitHub repo pushed with ≥15 commits, README visible on the repo page
 - [ ] Vercel project deployed with the key env vars; live URL tested in a logged-out window

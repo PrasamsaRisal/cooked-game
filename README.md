@@ -213,7 +213,7 @@ src/
   storage.ts                       localStorage best / streak / settings
   content/                         pings, roasts, autopsies, weakspots, copings, titles
   styles.css                       cookedOS terminal / Ubuntu phone visual system
-tests/       rng, content, slots, engine, scoring, weakspot, validate, api, balance (121 tests)
+tests/       rng, content, slots, engine, scoring, weakspot, validate, api, client, balance (132 tests)
 ```
 
 ### Juice & accessibility
@@ -234,7 +234,7 @@ git clone <your-repo-url> cooked-game
 cd cooked-game
 npm install
 npm run dev            # http://localhost:5173 — game + local /api middleware
-npm test               # 121 tests
+npm test               # 132 tests
 npm run sim            # balance table
 npm run build          # tsc --noEmit && vite build
 npm run preview        # serve dist/
@@ -258,6 +258,7 @@ Verify without ever printing a key:
 ```bash
 npm run check:keys     # prints only "set / missing" per variable and "OK" or a status class per provider
 npm run check:secrets  # scans the repo (and dist/) for key-shaped strings; fails if found
+npm run check:live -- https://your-deployment.vercel.app   # after deploy: page + /api health, prints the active AI mode
 ```
 
 `check:keys` sends one tiny request per configured provider and reports only `OK` / `FAILED(401)`-style status — never the key, headers or response body.
@@ -267,7 +268,7 @@ npm run check:secrets  # scans the repo (and dist/) for key-shaped strings; fail
 1. Push this repo to GitHub (public).
 2. Import it at vercel.com → framework preset **Vite** (build `npm run build`, output `dist`). `api/notifications.ts` and `api/autopsy.ts` are picked up automatically as serverless functions.
 3. Add the key variables from the table above under **Project → Settings → Environment Variables** (Production + Preview). No `VITE_` prefix — nothing secret is ever shipped to the browser.
-4. Deploy, open the URL, play a day: the HUD should show `AI: LIVE` on Day 2's round and the debrief should say which provider wrote it. With no keys it shows `AI: FALLBACK` and plays identically.
+4. Deploy, then run `npm run check:live -- https://your-deployment.vercel.app` to confirm the page and both `/api` routes answer and which AI mode is active. Open the URL, play a day: the HUD should show `AI: LIVE` on Day 2's round and the debrief should say which provider wrote it. With no keys it shows `AI: FALLBACK` and plays identically.
 5. If your Vercel URL is not `cooked-game.vercel.app`, update the `PLAY:` line in `src/ui/shareCard.ts` and the OpenRouter `HTTP-Referer` in `config/providers.json`.
 
 ### Security notes
@@ -295,4 +296,4 @@ npm run check:secrets  # scans the repo (and dist/) for key-shaped strings; fail
 
 ## Credits
 
-Design, code, copy, prompts and balance by Om Jha. Built for the LARPATHON "Turn Your Real Problem Into a Playable Game" hackathon, 22 December 2026. No third-party art, fonts, sounds or UI kits — everything is CSS, WebAudio and canvas.
+Design, code, copy, prompts and balance by Om Jha. Built for the LARPATHON "Turn Your Real Problem Into a Playable Game" hackathon, 22 December 2026. No third-party art, fonts, sounds or UI kits — everything is CSS, WebAudio and canvas. MIT licensed; CI runs the secret scan, 132 tests and the production build on every push.
