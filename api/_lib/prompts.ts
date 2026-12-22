@@ -49,6 +49,7 @@ export function buildAutopsyMessages(p: AutopsyRequestPayload): ChatMessage[] {
   const user = {
     day: p.day,
     days_survived: p.days_survived,
+    max_combo: p.max_combo,
     won: p.won,
     score: p.score,
     cooked: p.cooked,

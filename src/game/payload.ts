@@ -41,6 +41,7 @@ export interface AutopsyRequestPayload {
   score: number;
   won: boolean;
   days_survived: number;
+  max_combo: number;
   weak_spot: WeakSpotId;
   mistakes: DayMistake[];
   stats: DayStats;

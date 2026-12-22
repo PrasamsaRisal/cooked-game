@@ -265,6 +265,7 @@ export function validateAutopsyRequest(raw: unknown): ValidationResult<AutopsyRe
       score: Math.round(num(raw.score, 0, 99999, 0)),
       won: raw.won === true,
       days_survived: Math.round(num(raw.days_survived, 0, 7, 0)),
+      max_combo: Math.round(num(raw.max_combo, 0, 999, 0)),
       weak_spot: weak_spot as WeakSpotId,
       mistakes: normalizeMistakes(raw.mistakes),
       stats: normalizeStats(raw.stats),

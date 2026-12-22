@@ -181,6 +181,7 @@ export function buildAutopsyPayload(args: AutopsyPayloadArgs): AutopsyRequestPay
     score: facts.score,
     won: facts.won,
     days_survived: facts.daysSurvived,
+    max_combo: Math.max(0, Math.round(facts.maxCombo)),
     weak_spot: facts.weakSpot,
     mistakes: mistakeList(args.log, 14),
     stats: statsFromSummary(summarizeLog(args.log)),

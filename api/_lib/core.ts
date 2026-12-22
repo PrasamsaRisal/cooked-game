@@ -77,6 +77,7 @@ function factsFromAutopsyPayload(p: {
   score: number;
   won: boolean;
   days_survived: number;
+  max_combo: number;
   weak_spot: DayRequestPayload['weak_spot'];
   stats: DayRequestPayload['stats'];
 }): AutopsyFacts {
@@ -87,7 +88,7 @@ function factsFromAutopsyPayload(p: {
     score: p.score,
     won: p.won,
     daysSurvived: p.days_survived,
-    maxCombo: 0,
+    maxCombo: p.max_combo,
     weakSpot: p.weak_spot,
     keptNoise: p.stats.keptNoise,
     swipedMatters: p.stats.swipedMatters,

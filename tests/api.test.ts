@@ -348,6 +348,7 @@ describe('POST /api/autopsy', () => {
     score: facts.score,
     won: facts.won,
     days_survived: facts.daysSurvived,
+    max_combo: facts.maxCombo,
     weak_spot: facts.weakSpot,
     mistakes: [{ sender_type: 'mom', category: 'trap', truth: 'matters', action: 'swiped' }],
     stats: {
@@ -374,6 +375,23 @@ describe('POST /api/autopsy', () => {
     expect(body.autopsy).not.toMatch(/\{\w+\}/);
     expect(body.autopsy.length).toBeGreaterThanOrEqual(40);
     expect(body.autopsy.length).toBeLessThanOrEqual(420);
+  });
+
+  it('uses the run real max combo in a winning fallback autopsy (never "×0")', async () => {
+    const texts: string[] = [];
+    for (let seed = 0; seed < 30; seed++) {
+      const res = await handleAutopsy(
+        { ...autopsyPayload, won: true, day: 7, cooked: 22, score: 3200, days_survived: 7, max_combo: 23, seed },
+        {},
+      );
+      const text = (res.body as { source: string; autopsy: string }).autopsy;
+      expect((res.body as { source: string }).source).toBe('fallback');
+      expect(text).not.toContain('×0');
+      expect(text).not.toMatch(/\{\w+\}/);
+      expect(text.length).toBeLessThanOrEqual(420);
+      texts.push(text);
+    }
+    expect(texts.some((t) => t.includes('×23'))).toBe(true);
   });
 
   it('returns live text when a provider passes validation', async () => {

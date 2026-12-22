@@ -242,6 +242,7 @@ describe('validateAutopsyRequest', () => {
       score: 1500,
       won: false,
       days_survived: 4,
+      max_combo: 17,
       weak_spot: 'sir_avoider',
       mistakes: [],
       stats: { keptNoise: 3 },
@@ -249,7 +250,9 @@ describe('validateAutopsyRequest', () => {
     });
     expect(res.ok).toBe(true);
     if (res.ok) {
-      expect(res.value).toMatchObject({ day: 5, cooked: 100, score: 1500, won: false, days_survived: 4, weak_spot: 'sir_avoider' });
+      expect(res.value).toMatchObject({ day: 5, cooked: 100, score: 1500, won: false, days_survived: 4, max_combo: 17, weak_spot: 'sir_avoider' });
+      const legacy = validateAutopsyRequest({ day: 2, weak_spot: 'none', seed: 1 });
+      expect(legacy.ok && legacy.value.max_combo).toBe(0);
     }
   });
   it('rejects invalid payloads', () => {
