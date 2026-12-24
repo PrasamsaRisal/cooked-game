@@ -54,7 +54,7 @@ import { ICONS } from './meta';
 import { mountRound, type RoundHandle } from './round';
 import { drawShareCard, shareCardBlob, type ShareCardData } from './shareCard';
 import { animateFrames, playerSpriteUrl, spriteUrl, PLAYER_SPRITES, type PlayerMood } from './sprites';
-import { applyTheme, nextTheme, THEMES, themeLabel, urlThemeOverride, type ThemeId } from './theme';
+import { applyTheme, nextTheme, THEMES, themeLabel, themeShort, urlThemeOverride, type ThemeId } from './theme';
 
 interface Cope {
   id: CopingMove;
@@ -248,12 +248,17 @@ export class App {
   private setTheme(id: ThemeId, playSound = true): void {
     this.settings = saveSettings({ theme: id });
     applyTheme(id, this.settings.crt);
-    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', id === 'paper' ? '#efe6cf' : '#070b09');
+    // Brief palette flash so the swap reads as a deliberate change, not a repaint.
+    const html = document.documentElement;
+    html.classList.remove('theme-swap');
+    void html.offsetWidth;
+    html.classList.add('theme-swap');
+    window.setTimeout(() => html.classList.remove('theme-swap'), 400);
     this.root.querySelectorAll<HTMLButtonElement>('[data-theme-btn]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.themeBtn === id));
     });
     this.root.querySelectorAll<HTMLButtonElement>('.theme-cycle').forEach((btn) => {
-      btn.textContent = id === 'gameboy' ? 'GB' : id === 'synthwave' ? 'SYN' : id === 'paper' ? 'PAP' : 'NEON';
+      btn.textContent = themeShort(id);
       btn.setAttribute('aria-label', `Theme: ${themeLabel(id)}. Click to cycle.`);
     });
     if (playSound) sfx.play('click');
@@ -273,7 +278,7 @@ export class App {
 
   private chromeHtml(includeTheme = true): string {
     const theme = this.settings.theme;
-    const short = theme === 'gameboy' ? 'GB' : theme === 'synthwave' ? 'SYN' : theme === 'paper' ? 'PAP' : 'NEON';
+    const short = themeShort(theme);
     return `${
       includeTheme
         ? `<button class="icon-btn theme-cycle" type="button" title="Cycle colour theme" aria-label="Theme: ${esc(

@@ -109,7 +109,8 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   const RED = T.red;
   const CREAM = T.ink;
   const DIM = T.dim;
-  const AMBER = '#ffd84d';
+  const AMBER = T.amber;
+  const CYAN = T.cyan;
 
   // background
   ctx.fillStyle = T.bg;
@@ -238,7 +239,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   const chipY = 772;
   const chipW = (W - 144 - 2 * 24) / 3;
   chip(ctx, 72, chipY, chipW, 'NOISE SWIPED', String(d.dismissed), LIME, { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
-  chip(ctx, 72 + chipW + 24, chipY, chipW, 'REAL KEPT', String(d.kept), '#7fe3ff', { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
+  chip(ctx, 72 + chipW + 24, chipY, chipW, 'REAL KEPT', String(d.kept), CYAN, { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
   chip(ctx, 72 + (chipW + 24) * 2, chipY, chipW, 'BEST COMBO', `x${d.maxCombo}`, AMBER, { surface: T.surface, ink: CREAM, dim: DIM, lime: LIME });
 
   // autopsy

@@ -1970,82 +1970,98 @@ button {
 
 /* ---------- themes (CSS variables on <html data-theme>) ---------- */
 
+/* Cotton Candy — pastel pink + lavender + sky (Coolors: Pastel Dreamland Adventure) */
 html,
-html[data-theme='neon'] {
-  --bg: #050806;
-  --bg-2: #0a110d;
-  --surface: #0d1511;
-  --surface-2: #142019;
-  --edge: #24382d;
-  --shadow: #000000;
-  --line: rgba(200, 255, 61, 0.16);
-  --line-strong: rgba(200, 255, 61, 0.36);
-  --cream: #f3f7ee;
-  --text: #dfe8df;
-  --dim: #9bb0a1;
-  --dimmer: #73877a;
-  --lime: #c8ff3d;
-  --lime-ink: #08110c;
-  --orange: #ff7a1a;
-  --amber: #ffd84d;
-  --red: #ff4433;
-  --cyan: #7fe3ff;
-  --px-grid: rgba(200, 255, 61, 0.05);
-  --scan: rgba(0, 0, 0, 0.2);
-  --vignette: rgba(0, 0, 0, 0.42);
-  color-scheme: dark;
+html[data-theme='candy'] {
+  --bg: #fff2f8;
+  --bg-2: #fbe3ef;
+  --surface: #fff9fc;
+  --surface-2: #fdebf4;
+  --edge: #5a3459;
+  --shadow: #e38bb9;
+  --line: rgba(90, 52, 89, 0.24);
+  --line-strong: rgba(90, 52, 89, 0.55);
+  --cream: #3a1f3d;
+  --text: #4b2a4c;
+  --dim: #6e4a6e;
+  --dimmer: #80597e;
+  --lime: #c22e7a;
+  --lime-ink: #fff7fb;
+  --orange: #b8432f;
+  --amber: #8a5a00;
+  --red: #c4304a;
+  --cyan: #355fba;
+  --pink: #d94a93;
+  --pink-2: #e07ab5;
+  --on-red: #ffffff;
+  --on-amber: #ffffff;
+  --px-grid: rgba(90, 52, 89, 0.07);
+  --scan: rgba(90, 52, 89, 0.06);
+  --vignette: rgba(120, 70, 110, 0.16);
+  color-scheme: light;
 }
 
-html[data-theme='gameboy'] {
-  --bg: #0b230b;
-  --bg-2: #0f2f0f;
-  --surface: #143c14;
-  --surface-2: #1c4c1c;
-  --edge: #3f7a3a;
-  --shadow: #041204;
-  --line: rgba(155, 188, 15, 0.25);
-  --line-strong: rgba(155, 188, 15, 0.55);
-  --cream: #e4f2a6;
-  --text: #cfe28a;
-  --dim: #a5c06f;
-  --dimmer: #86a35e;
-  --lime: #9bbc0f;
-  --lime-ink: #0b230b;
-  --orange: #b4cf3a;
-  --amber: #d7e894;
-  --red: #e2604c;
-  --cyan: #8bac0f;
-  --px-grid: rgba(155, 188, 15, 0.07);
-  --scan: rgba(0, 20, 0, 0.26);
-  --vignette: rgba(2, 18, 2, 0.55);
-  color-scheme: dark;
-}
-
-html[data-theme='synthwave'] {
-  --bg: #140826;
-  --bg-2: #1d0b36;
-  --surface: #2a1148;
-  --surface-2: #38175f;
-  --edge: #6a2fa8;
-  --shadow: #0a0314;
-  --line: rgba(255, 79, 216, 0.28);
-  --line-strong: rgba(255, 79, 216, 0.6);
-  --cream: #fff0fb;
-  --text: #f3dcf1;
-  --dim: #cba6e0;
-  --dimmer: #a17fbd;
-  --lime: #ff4fd8;
-  --lime-ink: #1a0626;
-  --orange: #ffb347;
-  --amber: #ffd166;
-  --red: #ff3b6b;
-  --cyan: #4fd8ff;
-  --px-grid: rgba(255, 79, 216, 0.07);
+/* Berry Velvet — deep wine + blush pink + peach + honey (Coolors: Bold Berry) */
+html[data-theme='berry'] {
+  --bg: #2a0612;
+  --bg-2: #35091a;
+  --surface: #431026;
+  --surface-2: #591731;
+  --edge: #b84d74;
+  --shadow: #12030a;
+  --line: rgba(255, 157, 176, 0.24);
+  --line-strong: rgba(255, 157, 176, 0.55);
+  --cream: #ffe9e2;
+  --text: #fbd9d6;
+  --dim: #d3a0ae;
+  --dimmer: #c79aab;
+  --lime: #ff9db0;
+  --lime-ink: #3a0a1c;
+  --orange: #ffb27a;
+  --amber: #ffd27d;
+  --red: #ff6b80;
+  --cyan: #c6b2ff;
+  --pink: #ffb7c5;
+  --pink-2: #ffc9a8;
+  --on-red: #3a0a1c;
+  --on-amber: #3a0a1c;
+  --px-grid: rgba(255, 157, 176, 0.06);
   --scan: rgba(10, 3, 20, 0.24);
   --vignette: rgba(10, 3, 20, 0.5);
   color-scheme: dark;
 }
 
+/* Ocean Pop — deep sea blue + aqua mint + sky + sunset peach (Coolors: Ocean Breeze) */
+html[data-theme='ocean'] {
+  --bg: #021a2e;
+  --bg-2: #04263f;
+  --surface: #073250;
+  --surface-2: #0b405f;
+  --edge: #2e8ab8;
+  --shadow: #010d1a;
+  --line: rgba(110, 231, 199, 0.2);
+  --line-strong: rgba(110, 231, 199, 0.5);
+  --cream: #f1fbff;
+  --text: #d6f0fa;
+  --dim: #93c5de;
+  --dimmer: #86c0da;
+  --lime: #6ee7c7;
+  --lime-ink: #05261f;
+  --orange: #ffa96b;
+  --amber: #ffd86b;
+  --red: #ff7a86;
+  --cyan: #7cc4ff;
+  --pink: #ff9fb8;
+  --pink-2: #ffc2a8;
+  --on-red: #021a2e;
+  --on-amber: #05261f;
+  --px-grid: rgba(110, 231, 199, 0.05);
+  --scan: rgba(0, 10, 20, 0.24);
+  --vignette: rgba(0, 10, 20, 0.5);
+  color-scheme: dark;
+}
+
+/* Paper Notebook — the default theme */
 html[data-theme='paper'] {
   --bg: #efe6cf;
   --bg-2: #e8dcc0;
@@ -2065,6 +2081,10 @@ html[data-theme='paper'] {
   --amber: #8a5600;
   --red: #b3261e;
   --cyan: #1a6478;
+  --pink: #ff4d8d;
+  --pink-2: #ff6b8a;
+  --on-red: #ffffff;
+  --on-amber: #1a1203;
   --px-grid: rgba(43, 36, 26, 0.07);
   --scan: rgba(70, 50, 20, 0.07);
   --vignette: rgba(90, 70, 40, 0.18);
@@ -2093,10 +2113,17 @@ body {
     radial-gradient(900px 520px at 92% -10%, color-mix(in srgb, var(--orange) 16%, transparent), transparent 62%),
     radial-gradient(760px 520px at 2% 108%, color-mix(in srgb, var(--lime) 10%, transparent), transparent 60%),
     var(--bg);
-  background-attachment: fixed;
+}
+
+/* Grid layer: absolute on the body so tall pages (summary/result) are covered
+   all the way down, not just the first viewport. */
+body {
+  position: relative;
 }
 
 body::before {
+  position: absolute;
+  inset: 0;
   background-image: linear-gradient(var(--px-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--px-grid) 1px, transparent 1px);
   background-size: 32px 32px;
@@ -2544,14 +2571,14 @@ html[data-crt='on'] #crt-overlay {
 .float-ping.fp1 {
   left: 10px;
   top: 12px;
-  border-left: 4px solid #ff4d8d;
+  border-left: 4px solid var(--pink);
   animation: drift1 4.6s steps(6) infinite alternate;
 }
 
 .float-ping.fp2 {
   right: 10px;
   top: 34px;
-  border-left: 4px solid #ff6b8a;
+  border-left: 4px solid var(--pink-2);
   animation: drift2 5.2s steps(6) infinite alternate;
 }
 
@@ -2695,7 +2722,7 @@ html[data-crt='on'] #crt-overlay {
   display: grid;
   place-items: center;
   background: var(--red);
-  color: #fff;
+  color: var(--on-red);
   border: 2px solid var(--shadow);
   font-family: var(--font-pix);
   font-style: normal;
@@ -2739,7 +2766,7 @@ html[data-crt='on'] #crt-overlay {
 }
 
 .howto .step-noise {
-  border-bottom: 3px solid #ff4d8d;
+  border-bottom: 3px solid var(--pink);
 }
 
 .howto .step-keep {
@@ -3137,7 +3164,7 @@ html[data-crt='on'] #crt-overlay {
   background: var(--surface);
   border: 3px solid var(--edge);
   box-shadow: 6px 6px 0 var(--shadow);
-  animation: cardPop 0.3s steps(3) both;
+  animation: cardPop 0.3s steps(3) backwards;
   animation-delay: calc(var(--i, 0) * 80ms);
   transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), border-color 0.1s steps(2);
 }
@@ -3537,7 +3564,7 @@ html[data-crt='on'] #crt-overlay {
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.05;
-  color: #fff;
+  color: var(--on-red);
   background: var(--red);
   border-bottom: 2px solid var(--shadow);
   white-space: nowrap;
@@ -4558,7 +4585,7 @@ html[data-crt='on'] #crt-overlay {
 .truth-badge.noise {
   background: var(--red);
   border-color: var(--shadow);
-  color: #fff;
+  color: var(--on-red);
 }
 
 .truth-badge.matters {
@@ -4763,7 +4790,7 @@ html[data-crt='on'] #crt-overlay {
   font-family: var(--font-pix);
   font-size: 8px;
   font-style: normal;
-  color: #1a1203;
+  color: var(--on-amber);
   background: var(--amber);
   border: 2px solid var(--shadow);
 }
@@ -5716,4 +5743,278 @@ html[data-crt='on'] #crt-overlay {
 
 .practice-screen .frame {
   min-height: 100%;
+}
+
+/* ---------- polish pass: HUD meta, empty inbox, overflow, motion ---------- */
+
+/* top bar: keep the command text on one line with an ellipsis on small screens */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.topbar .term {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar .top-actions {
+  flex: 0 0 auto;
+}
+
+/* HUD: label + % stack beside the bars, chips grouped on the right */
+.cooked-row {
+  gap: 8px;
+}
+
+.cooked-row .cooked-bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.cooked-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 44px;
+  line-height: 1;
+}
+
+.cooked-meta .cooked-label {
+  width: auto;
+}
+
+.cooked-meta .cooked-pct {
+  min-width: 0;
+}
+
+.hud-bottom {
+  justify-content: space-between;
+}
+
+.sanity-box {
+  flex: 0 1 auto;
+}
+
+.score-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+/* playfield: dot-grid backdrop + empty-inbox note */
+.playfield {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--edge) 24%, transparent) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  background-position: 7px 7px;
+}
+
+.game-screen.storm .playfield {
+  background-image: none;
+}
+
+.field-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.field-note.show {
+  opacity: 1;
+}
+
+.field-note-main {
+  font-family: var(--font-pix);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.field-note-sub {
+  font-family: var(--font-term);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--dimmer);
+}
+
+.fn-cursor {
+  margin-left: 4px;
+  color: var(--lime);
+  animation: blink 0.9s steps(2) infinite;
+}
+
+/* motion: screen fade, staggered entrances, theme flash, hover lifts */
+@keyframes screenIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes themeFlash {
+  0% {
+    filter: brightness(1.14) saturate(1.18);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+.screen {
+  animation: screenIn 0.26s ease-out backwards;
+}
+
+html.theme-swap #app {
+  animation: themeFlash 0.34s ease-out;
+}
+
+.howto-step,
+.theme-btn,
+.sender-chip,
+.reveal-row,
+.stat-row > div,
+.result-stats > div,
+.weak-card,
+.autopsy-card,
+.ai-tomorrow {
+  animation: riseIn 0.32s ease-out backwards;
+}
+
+.howto-step:nth-child(2),
+.theme-btn:nth-child(2),
+.reveal-row:nth-child(2),
+.stat-row > div:nth-child(2),
+.result-stats > div:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.howto-step:nth-child(3),
+.theme-btn:nth-child(3),
+.reveal-row:nth-child(3),
+.stat-row > div:nth-child(3),
+.result-stats > div:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.theme-btn:nth-child(4),
+.reveal-row:nth-child(4),
+.stat-row > div:nth-child(4),
+.result-stats > div:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.howto-step,
+.sender-chip,
+.reveal-row,
+.link-btn,
+#share-canvas {
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), border-color 0.1s steps(2), color 0.12s ease;
+}
+
+.howto-step:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow);
+  border-color: var(--lime);
+}
+
+.sender-chip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.reveal-row:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.link-btn:hover {
+  color: var(--lime);
+}
+
+#share-canvas:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+/* small phones: all four theme buttons stay on one row */
+@media (max-width: 520px) {
+  .title-controls {
+    gap: 6px;
+  }
+
+  .theme-picker {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .theme-btn {
+    padding: 4px 5px;
+    gap: 4px;
+    font-size: 7px;
+  }
+
+  .theme-btn .swatch i {
+    width: 5px;
+    height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  html.theme-swap #app,
+  .howto-step,
+  .theme-btn,
+  .sender-chip,
+  .reveal-row,
+  .stat-row > div,
+  .result-stats > div,
+  .weak-card,
+  .autopsy-card,
+  .ai-tomorrow,
+  .cope-card,
+  .fn-cursor {
+    animation: none !important;
+  }
+
+  .field-note,
+  .howto-step,
+  .theme-btn,
+  .sender-chip,
+  .reveal-row,
+  .link-btn,
+  #share-canvas {
+    transition: none !important;
+  }
 }

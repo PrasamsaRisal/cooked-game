@@ -24,7 +24,7 @@ const BASE = process.env.VISUAL_BASE || 'http://127.0.0.1:5176';
 const OUT = path.resolve(process.cwd(), 'screenshots');
 const SPEED = 4;
 
-const THEMES = ['neon', 'gameboy', 'synthwave', 'paper'] as const;
+const THEMES = ['candy', 'berry', 'ocean', 'paper'] as const;
 type Theme = (typeof THEMES)[number];
 
 const VIEWPORTS = [
@@ -105,9 +105,8 @@ async function dragEl(page: Page, selector: string, dx: number): Promise<void> {
   const sy = box.y + Math.min(box.height - 10, box.height / 2);
   await page.mouse.move(sx, sy);
   await page.mouse.down();
-  await page.mouse.move(sx + dx * 0.35, sy + 4, { steps: 3 });
-  await page.mouse.move(sx + dx * 0.75, sy + 8, { steps: 3 });
-  await page.mouse.move(sx + dx, sy + 10, { steps: 3 });
+  await page.mouse.move(sx + dx * 0.4, sy + 4);
+  await page.mouse.move(sx + dx, sy + 10);
   await page.mouse.up();
 }
 
@@ -159,13 +158,13 @@ async function runCombo(browser: Browser, theme: Theme, vp: ViewportDef): Promis
       return [cs.getPropertyValue('--bg').trim(), cs.getPropertyValue('--lime').trim(), cs.getPropertyValue('--cream').trim()].join('|');
     });
   const beforeTheme = await varOf();
-  const other: Theme = theme === 'paper' ? 'neon' : 'paper';
+  const other: Theme = theme === 'paper' ? 'candy' : 'paper';
   await page.click(`[data-theme-btn="${other}"]`);
   await expect(page.locator('html')).toHaveAttribute('data-theme', other);
   const afterTheme = await varOf();
   expect(afterTheme, `${tag}: theme switch must change CSS vars`).not.toBe(beforeTheme);
   // Screenshot the alternate theme once per viewport as proof of the swap.
-  if (theme === 'neon') await shot(page, `${tag}-theme-${other}`);
+  if (theme === 'candy') await shot(page, `${tag}-theme-${other}`);
   await page.click(`[data-theme-btn="${theme}"]`);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
   expect(await varOf()).toBe(beforeTheme);
@@ -211,7 +210,8 @@ async function runCombo(browser: Browser, theme: Theme, vp: ViewportDef): Promis
   for (let attempt = 0; attempt < 18 && !swipedId; attempt++) {
     const snap = await snapshot(page);
     if (!snap || snap.summary || snap.result) break;
-    const target = snap.active.find((p) => p.truth === 'noise') ?? null;
+    // Newest noise ping has the most TTL left for the (real-time) drag.
+    const target = snap.active.filter((p) => p.truth === 'noise').at(-1) ?? null;
     if (!target) {
       await page.waitForTimeout(80);
       continue;

@@ -134,28 +134,31 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
             </div>
           </div>
           <div class="cooked-row">
-            <span class="cooked-label">COOKED</span>
             <div class="cooked-bar" role="progressbar" aria-label="Cooked-o-meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(
               state.cooked,
-            )}"><div class="cooked-fill"></div><div class="cooked-ticks"></div></div>
-            <span class="cooked-pct">${Math.round(state.cooked)}%</span>
+            )}"><div class="cooked-fill"></div></div>
+            <div class="cooked-meta">
+              <span class="cooked-label">COOKED</span>
+              <span class="cooked-pct">${Math.round(state.cooked)}%</span>
+            </div>
           </div>
           <div class="hud-bottom">
             <div class="sanity-box">
-              <span class="s-label">SANITY</span>
               <div class="hearts" id="sanity-hearts" aria-hidden="true"></div>
-              <span class="s-pct">${Math.round(state.sanity)}</span>
+              <span class="s-pct">${Math.round(state.sanity)}% SANITY</span>
             </div>
-            <div class="combo-chip">COMBO ×1</div>
-            <div class="score-chip"><b>0</b><span>pts</span></div>
+            <div class="score-meta">
+              <div class="combo-chip">COMBO ×1</div>
+              <div class="score-chip"><b>0</b><span>pts</span></div>
+            </div>
           </div>
           <div class="deepwork-row">
-            <span class="dw-label">DEEP WORK</span>
             <div class="deepwork">
               <div class="sanity-bar" role="progressbar" aria-label="Deep Work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(
                 state.sanity,
-              )}"><i></i><span class="dw-dots" aria-hidden="true"><b></b><b></b><b></b></span></div>
+              )}"><i></i></div>
             </div>
+            <span class="dw-label">DEEP WORK</span>
           </div>
         </div>
         ${
@@ -165,6 +168,10 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
         }
         <div class="playfield" id="playfield">
           ${bossHtml}
+          <div class="field-note" id="field-note" aria-hidden="true">
+            <span class="field-note-main">// inbox zero<span class="fn-cursor">▮</span></span>
+            <span class="field-note-sub">don't jinx it.</span>
+          </div>
           <div class="day-banner" aria-hidden="true"><span>DAY ${state.day}</span><b>${cfg.label}</b><em>${cfg.tag}</em></div>
           <div class="cope-banner" aria-hidden="true"><b>${copeHint.title}</b><span>${copeHint.hint}</span></div>
         </div>
@@ -197,6 +204,7 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
   const screen = $<HTMLDivElement>('.game-screen');
   const phone = $<HTMLDivElement>('#phone');
   const playfield = $<HTMLDivElement>('#playfield');
+  const fieldNote = $<HTMLDivElement>('#field-note');
   const fxFire = $<HTMLDivElement>('#fx-fire');
   const fxParticles = $<HTMLDivElement>('#fx-particles');
   const flash = $<HTMLDivElement>('#cooked-flash');
@@ -242,6 +250,8 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
   let bossHearts = 1;
   let tauntAt = 0;
   let tauntIndex = 0;
+  // Don't let the empty-inbox note collide with the day banner that plays first.
+  let noteReadyAt = performance.now() + 2000;
 
   const later = (fn: () => void, ms: number): number => {
     const id = window.setTimeout(() => {
@@ -266,6 +276,10 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
       const view = cards.get(ping.id);
       if (view) view.slotEl.style.transform = `translate3d(0, ${i * (cardH + gap)}px, 0)`;
     });
+    fieldNote.classList.toggle(
+      'show',
+      state.status === 'running' && ordered.length === 0 && performance.now() >= noteReadyAt,
+    );
   }
 
   // ---------- player character, speech bubble, boss art ----------
@@ -366,7 +380,7 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
 
     const sanity = Math.round(state.sanity);
     sanityFill.style.width = `${sanity}%`;
-    sanityPct.textContent = String(sanity);
+    sanityPct.textContent = `${sanity}% SANITY`;
     sanityPct.classList.toggle('low', sanity <= 30);
     sanityBar.setAttribute('aria-valuenow', String(sanity));
     const fullHearts = Math.max(0, Math.ceil(sanity / 20));
@@ -900,6 +914,11 @@ export function mountRound(args: RoundMountArgs): RoundHandle {
   updateHud();
   updateChai(true);
   paintPlayer();
+  // reveal the idle-inbox note once the day banner has faded (if nothing is queued).
+  later(() => {
+    noteReadyAt = 0;
+    layout();
+  }, 2050);
   later(() => {
     if (!roundEnded) say('idle');
   }, 1100);

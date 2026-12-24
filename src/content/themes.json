@@ -1,6 +1,6 @@
 [
-  { "id": "neon", "label": "Terminal Neon", "short": "NEON", "swatch": ["#070b09", "#c8ff3d", "#ff7a1a"] },
-  { "id": "gameboy", "label": "Game Boy", "short": "GB", "swatch": ["#0f380f", "#9bbc0f", "#306230"] },
-  { "id": "synthwave", "label": "Synthwave Sunset", "short": "SYNTH", "swatch": ["#1a0b2e", "#ff4fd8", "#ffb347"] },
-  { "id": "paper", "label": "Paper Notebook", "short": "PAPER", "swatch": ["#f4ecd8", "#2f6b2f", "#b3261e"] }
+  { "id": "candy", "label": "Cotton Candy", "short": "CANDY", "swatch": ["#fff2f8", "#c22e7a", "#b8432f"] },
+  { "id": "berry", "label": "Berry Velvet", "short": "BERRY", "swatch": ["#2a0612", "#ff9db0", "#ffb27a"] },
+  { "id": "ocean", "label": "Ocean Pop", "short": "OCEAN", "swatch": ["#021a2e", "#6ee7c7", "#ffa96b"] },
+  { "id": "paper", "label": "Paper Notebook", "short": "PAPER", "swatch": ["#efe6cf", "#1f6b3a", "#b0471b"] }
 ]

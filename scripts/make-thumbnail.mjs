@@ -48,9 +48,9 @@ try {
   ]) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale });
     const page = await context.newPage();
-    await page.goto(`${base}/?theme=neon&crt=on`, { waitUntil: 'load' });
+    await page.goto(`${base}/?crt=on`, { waitUntil: 'load' });
     await page.evaluate(() => localStorage.clear());
-    await page.goto(`${base}/?theme=neon&crt=on`, { waitUntil: 'load' });
+    await page.goto(`${base}/?crt=on`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready.then(() => true));
     await page.waitForSelector('.title-screen');
     await page.waitForTimeout(700);

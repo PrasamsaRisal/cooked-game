@@ -115,9 +115,9 @@ describe('sender / bubble / boss content', () => {
 });
 
 describe('themes', () => {
-  const ids = ['neon', 'gameboy', 'synthwave', 'paper'] as const;
+  const ids = ['candy', 'berry', 'ocean', 'paper'] as const;
 
-  it('registers the four required themes with swatches', () => {
+  it('registers the four required themes with swatches, with paper as the default', () => {
     expect(themes.map((t) => t.id)).toEqual([...ids]);
     expect(new Set(themes.map((t) => t.id)).size).toBe(4);
     for (const t of themes) {
@@ -126,13 +126,19 @@ describe('themes', () => {
       expect(t.swatch.length).toBe(3);
       for (const c of t.swatch) expect(c).toMatch(/^#[0-9a-f]{6}$/i);
     }
-    expect(DEFAULT_THEME).toBe('neon');
+    expect(DEFAULT_THEME).toBe('paper');
     expect(themeLabel('paper')).toBe('Paper Notebook');
+    expect(themeLabel('candy')).toBe('Cotton Candy');
+    expect(themeLabel('berry')).toBe('Berry Velvet');
+    expect(themeLabel('ocean')).toBe('Ocean Pop');
   });
 
   it('validates ids and cycles through every theme', () => {
-    expect(isThemeId('gameboy')).toBe(true);
-    expect(isThemeId('neon')).toBe(true);
+    expect(isThemeId('candy')).toBe(true);
+    expect(isThemeId('berry')).toBe(true);
+    expect(isThemeId('ocean')).toBe(true);
+    expect(isThemeId('paper')).toBe(true);
+    expect(isThemeId('neon')).toBe(false);
     expect(isThemeId('cooked')).toBe(false);
     expect(isThemeId(null)).toBe(false);
     let cur: ThemeId = DEFAULT_THEME;
