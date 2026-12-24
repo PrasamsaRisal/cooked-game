@@ -1,9 +1,9 @@
-import pingsRaw from '../content/pings.json';
-import roastsRaw from '../content/roasts.json';
-import cleanRoastsRaw from '../content/roastsClean.json';
-import autopsiesRaw from '../content/autopsies.json';
-import winAutopsiesRaw from '../content/autopsiesWin.json';
-import weakspotsRaw from '../content/weakspots.json';
+import pingsRaw from '../content/pings.json' with { type: 'json' };
+import roastsRaw from '../content/roasts.json' with { type: 'json' };
+import cleanRoastsRaw from '../content/roastsClean.json' with { type: 'json' };
+import autopsiesRaw from '../content/autopsies.json' with { type: 'json' };
+import winAutopsiesRaw from '../content/autopsiesWin.json' with { type: 'json' };
+import weakspotsRaw from '../content/weakspots.json' with { type: 'json' };
 import { createRng, type Rng } from './rng';
 import type { AutopsyFacts, Bias, DayPlan, PoolPing, Slot, WeakSpotId } from './types';
 

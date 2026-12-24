@@ -1,6 +1,6 @@
 // Provider-agnostic AI caller. Keys come only from process.env / the env passed by
 // the local dev middleware. Nothing here is ever imported by client code.
-import providersRaw from '../../config/providers.json';
+import providersRaw from '../../config/providers.json' with { type: 'json' };
 
 export type Env = Record<string, string | undefined>;
 export type ChatMessage = { role: 'system' | 'user'; content: string };
