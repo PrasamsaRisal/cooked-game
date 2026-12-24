@@ -1,17 +1,17 @@
 // Shared request handlers. Used by Vercel functions (api/*.ts) and by the Vite dev
 // middleware, so local development and production run the exact same logic.
-import { buildFallbackAutopsy, buildFallbackDay } from '../../src/game/fallback';
-import type { AutopsyFacts, DayPlan } from '../../src/game/types';
-import type { DayRequestPayload } from '../../src/game/payload';
+import { buildFallbackAutopsy, buildFallbackDay } from '../../src/game/fallback.js';
+import type { AutopsyFacts, DayPlan } from '../../src/game/types.js';
+import type { DayRequestPayload } from '../../src/game/payload.js';
 import {
   extractJson,
   validateAutopsyRequest,
   validateAutopsyResponse,
   validateDayRequest,
   validateNotificationResponse,
-} from '../../src/game/validate';
-import { generateValidated, type AiDeps, type Env } from './ai';
-import { buildAutopsyMessages, buildNotificationMessages } from './prompts';
+} from '../../src/game/validate.js';
+import { generateValidated, type AiDeps, type Env } from './ai.js';
+import { buildAutopsyMessages, buildNotificationMessages } from './prompts.js';
 
 export interface CoreResponse {
   status: number;

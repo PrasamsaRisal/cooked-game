@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { handleAutopsy } from './_lib/core';
+import { handleAutopsy } from './_lib/core.js';
 
 export const config = { maxDuration: 10 };
 

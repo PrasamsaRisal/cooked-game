@@ -1,5 +1,5 @@
-import type { AutopsyRequestPayload, DayRequestPayload } from '../../src/game/payload';
-import type { ChatMessage } from './ai';
+import type { AutopsyRequestPayload, DayRequestPayload } from '../../src/game/payload.js';
+import type { ChatMessage } from './ai.js';
 
 const VOICE = `COOKED is a satire game about a Nepali computer-engineering student at a theory-only college with no placements. He is trying to teach himself real skills while notifications, family, group chats and college interrupt him. Voice: Gen Z South Asian engineering-student humour — "beta", "sir", "bro", "yaar", group chats, relatives asking "what after BE?", lab reports, assignment panic, reels, Discord, litti-chokha level of local detail. Funny and specific, never hateful. No slurs, no NSFW, no politics, no real private individuals.`;
 
