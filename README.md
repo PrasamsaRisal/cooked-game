@@ -351,4 +351,4 @@ npm run check:live -- https://your-deployment.vercel.app   # after deploy: page 
 
 ## Credits
 
-Design, code, copy, prompts and balance by **Om Jha, Prasamsa Risal, and Rakhi Shah**. Built for the LARPATHON "Turn Your Real Problem Into a Playable Game" hackathon, 22 December 2026. No third-party art, fonts, sounds or UI kits — everything is CSS, WebAudio and canvas. MIT licensed; CI runs the secret scan, 132 tests and the production build on every push.
+Design, code, copy, prompts and balance by **Om Jha, Prasamsa Risal, and Rakhi Shah**. No third-party art, fonts, sounds or UI kits — everything is CSS, WebAudio and canvas. MIT licensed; CI runs the secret scan, 132 tests and the production build on every push.
