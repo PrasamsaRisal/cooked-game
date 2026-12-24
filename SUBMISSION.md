@@ -1,6 +1,6 @@
 # COOKED — Devpost submission
 
-**LARPATHON · "Turn Your Real Problem Into a Playable Game" · 22 December 2026**
+**"Turn Your Real Problem Into a Playable Game" · 22 December 2026**
 
 > Fill in the two links marked `TO ADD` after the repo is pushed and the video is uploaded. Everything else is ready to paste.
 
@@ -110,7 +110,7 @@ And the hard part isn't just ignoring distractions once. It's that my habits cha
 
 - Speak at a normal pace; if you run over 90s, trim the 0:08–0:17 line to "I'm at a theory-only college with no placements, teaching myself while Mom, Sir and the algorithm fight for my attention." and drop the second sentence at 0:26–0:39.
 - Let game audio play under the voiceover (per-sender blips, Mom ringtone, combo chimes, chai sip, alarm, end stamp). Mute system notifications before recording.
-- Upload to YouTube as **Public** (or Unlisted if you prefer), set the title `COOKED — 85-second demo (LARPATHON)`, and paste the link into Devpost + the table at the top of this file.
+- Upload to YouTube as **Public** (or Unlisted if you prefer), set the title `COOKED — 85-second demo`, and paste the link into Devpost + the table at the top of this file.
 
 **Shot checklist (filmed in one take if possible)**
 

@@ -46,7 +46,7 @@
   {"id":"m_sir_sms_2","category":"matters","truth":"matters","sender_type":"sir","style":"sms","bias":null,"sender":"Sir (DBMS)","text":"Class moved to 8 AM. Don't be late.","why":"A real schedule change from Sir."},
   {"id":"m_sir_sms_3","category":"matters","truth":"matters","sender_type":"sir","style":"sms","bias":null,"sender":"Sir (DBMS)","text":"Your attendance is short by 3 days. Meet me.","why":"Boring, yes. Real, also yes."},
 
-  {"id":"m_tm_1","category":"matters","truth":"matters","sender_type":"teammate","style":"chat","bias":null,"sender":"Rohan (team)","text":"bro the hackathon repo is empty, send your part","why":"A teammate waiting on your code is real work."},
+  {"id":"m_tm_1","category":"matters","truth":"matters","sender_type":"teammate","style":"chat","bias":null,"sender":"Rohan (team)","text":"bro the project repo is empty, send your part","why":"A teammate waiting on your code is real work."},
   {"id":"m_tm_2","category":"matters","truth":"matters","sender_type":"teammate","style":"chat","bias":null,"sender":"Rohan (team)","text":"deadline moved to tonight!! we need to submit","why":"The team is actually shipping. Keep it."},
   {"id":"m_tm_3","category":"matters","truth":"matters","sender_type":"teammate","style":"chat","bias":null,"sender":"Rohan (team)","text":"should we deploy? I can't do it alone","why":"Real project, real person needing you."},
   {"id":"m_tm_4","category":"matters","truth":"matters","sender_type":"teammate","style":"chat","bias":null,"sender":"Rohan (team)","text":"sir is asking for our project update","why":"Teammate relaying a real deadline."},

@@ -1,6 +1,6 @@
 # QA log — 22 December 2026
 
-Everything below was executed against this repo on the hackathon day. Screenshots referenced here are in `public/screenshots/`.
+Everything below was executed against this repo on 22 December 2026. Screenshots referenced here are in `public/screenshots/`.
 
 ## Automated checks
 
