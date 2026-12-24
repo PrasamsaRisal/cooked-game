@@ -1,5 +1,5 @@
-import { MAX_SLOTS } from './config';
-import type { AutopsyRequestPayload, DayRequestPayload, DayStats } from './payload';
+import { MAX_SLOTS } from './config.js';
+import type { AutopsyRequestPayload, DayRequestPayload, DayStats } from './payload.js';
 import type {
   Bias,
   Category,
@@ -10,7 +10,7 @@ import type {
   Style,
   Truth,
   WeakSpotId,
-} from './types';
+} from './types.js';
 
 export const ALLOWED = {
   category: ['noise', 'matters', 'trap'] as Category[],

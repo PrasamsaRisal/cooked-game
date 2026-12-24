@@ -1,4 +1,4 @@
-import type { CopingMove, LogSummary, Slot, WeakSpotId } from './types';
+import type { CopingMove, LogSummary, Slot, WeakSpotId } from './types.js';
 
 export interface DayMistake {
   sender_type: string;
