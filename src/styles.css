@@ -498,6 +498,13 @@ button {
   color: var(--text);
   font-weight: 700;
 }
+.foot-about {
+  flex: 1 0 100%;
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--dim);
+}
 .pulse-dot {
   width: 7px;
   height: 7px;

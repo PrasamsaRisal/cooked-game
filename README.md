@@ -5,7 +5,7 @@
 Swipe the noise. Keep what matters. Some pings lie.
 An AI reads how you actually got distracted today and writes **tomorrow's notifications** to beat you.
 
-**Play:** [cooked.om-jha.com.np](https://cooked.om-jha.com.np) · **Stack:** Vite + TypeScript + plain DOM/CSS + one canvas + WebAudio · **Run time:** ~2.5–3 minutes for all 7 days.
+**Play:** [cooked.om-jha.com.np](https://cooked.om-jha.com.np) · **Developers:** Om Jha, Prasamsa Risal, and Rakhi Shah · **Stack:** Vite + TypeScript + plain DOM/CSS + one canvas + WebAudio · **Run time:** ~2.5–3 minutes for all 7 days.
 
 A hand-drawn **pixel-art desktop** with code-generated sprites, four switchable themes (Terminal Neon, Game Boy, Synthwave Sunset, Paper Notebook), a reactive student-at-desk character, a chai mug that buys Sanity, and a very disappointed Sir on Day 7.
 
@@ -351,4 +351,4 @@ npm run check:live -- https://your-deployment.vercel.app   # after deploy: page 
 
 ## Credits
 
-Design, code, copy, prompts and balance by Om Jha. Built for the LARPATHON "Turn Your Real Problem Into a Playable Game" hackathon, 22 December 2026. No third-party art, fonts, sounds or UI kits — everything is CSS, WebAudio and canvas. MIT licensed; CI runs the secret scan, 132 tests and the production build on every push.
+Design, code, copy, prompts and balance by **Om Jha, Prasamsa Risal, and Rakhi Shah**. Built for the LARPATHON "Turn Your Real Problem Into a Playable Game" hackathon, 22 December 2026. No third-party art, fonts, sounds or UI kits — everything is CSS, WebAudio and canvas. MIT licensed; CI runs the secret scan, 132 tests and the production build on every push.

@@ -441,8 +441,16 @@ export class App {
             </section>
 
             <footer class="foot">
-              <span class="pulse-dot"></span>
-              AI reads your mistakes and writes tomorrow's pings. <b>Code decides truth &amp; score.</b>
+              <div>
+                <span class="pulse-dot"></span>
+                AI reads your mistakes and writes tomorrow's pings. <b>Code decides truth &amp; score.</b>
+              </div>
+              <p class="foot-about">
+                <b>Developed by Om Jha, Prasamsa Risal, and Rakhi Shah</b> — COOKED (The Cooked Game) at
+                <b>cooked.om-jha.com.np</b> is a free 3-minute pixel-art browser game about surviving 7 days of
+                college notifications, disguised traps from Mom and Sir, daily coping moves, a Day-7 boss storm,
+                and an adaptive AI autopsy. Built for the LARPATHON hackathon with Vite, TypeScript, Canvas, and WebAudio.
+              </p>
             </footer>
           </main>
         </div>
