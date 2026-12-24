@@ -3,27 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>COOKED — The Cooked Game | Free Browser Triage Game</title>
+    <meta
+      name="description"
+      content="Play COOKED (Cooked Game), a free 3-minute browser game about surviving college notifications. Swipe away noise, keep real messages from Mom and Sir, and face an AI that adapts to your mistakes."
+    />
+    <meta name="application-name" content="COOKED" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
     <meta name="theme-color" content="#efe6cf" />
-    <meta name="description" content="COOKED — swipe the noise, keep what matters. A day-in-the-life game about studying in a college that gives you nothing." />
-    <meta property="og:title" content="COOKED — get cooked by your own notifications" />
-    <meta property="og:description" content="A 3-minute game about triage, Mom, and the notification that finally breaks you. AI writes tomorrow's pings from your mistakes." />
-    <meta property="og:image" content="https://cooked-game.vercel.app/thumbnail.png" />
+    <link rel="canonical" href="https://cooked.om-jha.com.np/" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="COOKED" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cooked.om-jha.com.np/" />
+    <meta property="og:title" content="COOKED — The Cooked Game | Free Browser Triage Game" />
+    <meta
+      property="og:description"
+      content="A free 3-minute game about triage, Mom, and the notification that finally breaks you. AI writes tomorrow's pings from your mistakes."
+    />
+    <meta property="og:image" content="https://cooked.om-jha.com.np/thumbnail.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="800" />
-    <meta property="og:url" content="https://cooked-game.vercel.app/" />
-    <meta property="og:type" content="website" />
+    <meta property="og:image:alt" content="COOKED — pixel-art browser game about surviving college notifications" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="COOKED — The Cooked Game | Free Browser Triage Game" />
+    <meta
+      name="twitter:description"
+      content="Swipe the noise, keep what matters. A free 3-minute day-in-the-life browser game where AI writes tomorrow's notifications from your mistakes."
+    />
+    <meta name="twitter:image" content="https://cooked.om-jha.com.np/thumbnail.png" />
+    <meta name="twitter:image:alt" content="COOKED — pixel-art browser game about surviving college notifications" />
+
+    <!-- Icons & Manifest -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "@id": "https://cooked.om-jha.com.np/#game",
+        "name": "COOKED",
+        "alternateName": ["Cooked Game", "COOKED — a day-in-the-life game"],
+        "url": "https://cooked.om-jha.com.np/",
+        "image": "https://cooked.om-jha.com.np/thumbnail.png",
+        "screenshot": [
+          "https://cooked.om-jha.com.np/screenshots/01-title.png",
+          "https://cooked.om-jha.com.np/screenshots/03-round.png",
+          "https://cooked.om-jha.com.np/screenshots/05-result.png"
+        ],
+        "description": "COOKED (Cooked Game) is a free 3-minute day-in-the-life browser game about surviving college notifications. Swipe away distractions, keep real messages from Mom and Sir, pick daily coping moves, and face an AI that writes tomorrow's notifications from your mistakes.",
+        "genre": ["Casual", "Arcade", "Strategy"],
+        "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any (Web Browser)",
+        "inLanguage": "en",
+        "playMode": "SinglePlayer",
+        "numberOfPlayers": {
+          "@type": "QuantitativeValue",
+          "value": 1
+        },
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://cooked.om-jha.com.np/"
+        },
+        "sameAs": ["https://github.com/PrasamsaRisal/cooked-game"]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=VT323&display=swap"
       rel="stylesheet"
     />
-    <title>COOKED — a day-in-the-life game</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <main style="max-width:640px;margin:48px auto;padding:0 20px;font-family:Inter,system-ui,sans-serif;line-height:1.6;">
+        <h1>COOKED — The Cooked Game</h1>
+        <p>
+          A free 3-minute day-in-the-life browser game about studying in a college that gives you nothing.
+          Swipe away distracting notifications, keep the real messages from Mom, Sir, and teammates,
+          and survive all 7 days through exam week.
+        </p>
+        <h2>How to play</h2>
+        <ul>
+          <li><strong>Swipe / Left &amp; Right arrows:</strong> dismiss noise and bait notifications.</li>
+          <li><strong>Tap / Enter / Space:</strong> keep messages that actually matter.</li>
+          <li><strong>Watch out for traps:</strong> real messages can arrive disguised in noisy apps, and fake urgent pings try to raise your Cooked meter.</li>
+          <li><strong>Adaptive AI:</strong> after every survived day, the game turns your mistakes into tomorrow's notifications.</li>
+        </ul>
+        <noscript>
+          <p><strong>JavaScript is required to play COOKED.</strong> Please enable JavaScript in your browser and reload this page.</p>
+        </noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

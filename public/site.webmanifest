@@ -1,0 +1,19 @@
+{
+  "name": "COOKED — The Cooked Game",
+  "short_name": "COOKED",
+  "description": "A free 3-minute day-in-the-life browser game about surviving college notifications.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#efe6cf",
+  "theme_color": "#efe6cf",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

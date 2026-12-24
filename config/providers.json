@@ -54,7 +54,7 @@
       "envModel": "OPENROUTER_MODEL",
       "tokenParam": "max_tokens",
       "extraHeaders": {
-        "HTTP-Referer": "https://cooked-game.vercel.app",
+        "HTTP-Referer": "https://cooked.om-jha.com.np",
         "X-Title": "COOKED"
       }
     }

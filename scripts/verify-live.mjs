@@ -3,7 +3,7 @@
 // payload and reports which AI mode is active. Takes only a public URL; reads no
 // local secrets and prints no headers. Usage:
 //   npm run check:live -- https://your-deployment.vercel.app
-const base = (process.argv[2] || 'https://cooked-game.vercel.app').replace(/\/+$/, '');
+const base = (process.argv[2] || 'https://cooked.om-jha.com.np').replace(/\/+$/, '');
 
 if (!/^https?:\/\//.test(base)) {
   console.error('Usage: npm run check:live -- https://your-deployment.vercel.app');

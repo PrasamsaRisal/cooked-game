@@ -8,7 +8,7 @@
 |---|---|
 | **Project name** | COOKED |
 | **Tagline** | A day-in-the-life game about studying in a college that gives you nothing. |
-| **Live demo** | `TO ADD` — expected `https://cooked-game.vercel.app` |
+| **Live demo** | `https://cooked.om-jha.com.np` |
 | **Public repo** | `TO ADD` — expected `https://github.com/<your-username>/cooked-game` |
 | **Video (60–90s)** | `TO ADD` — expected `https://youtu.be/<id>` (public or unlisted) |
 | **Built with** | TypeScript, Vite, Playwright, HTML Canvas, Web Audio API, CSS, Google Fonts (Press Start 2P, VT323), Vitest, Vercel, Vercel Serverless Functions, Groq, Google Gemini, OpenRouter |

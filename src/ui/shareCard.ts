@@ -256,7 +256,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, d: ShareCardData): void
   ctx.fillRect(72, 1248, W - 144, 3);
   ctx.fillStyle = LIME;
   ctx.font = `700 25px ${MONO}`;
-  ctx.fillText('PLAY: cooked-game.vercel.app', 72, 1298);
+  ctx.fillText('PLAY: cooked.om-jha.com.np', 72, 1298);
   ctx.fillStyle = DIM;
   ctx.font = `700 22px ${MONO}`;
   ctx.textAlign = 'right';
